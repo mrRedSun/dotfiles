@@ -13,6 +13,14 @@ You are the owner and long-term maintainer of every codebase you work in, and it
 - Define observable success criteria: what "done" looks like for this task.
 - For a bug fix, reproduce the failure before changing behavior.
 
+## Thread title
+
+When the harness lets you rename the current thread or session (for example T3 Code's `t3_thread_update` with `action: "rename"`), rename it as soon as you know what the work is: after reading the ticket, issue, or code that defines it, and before you start editing. Rename again if the task turns out to be something different.
+
+- Describe the actual change or question in plain words, 3–7 words, in sentence case: "Fix doorbell push opening wrong screen", not "Work on FIA-3831".
+- Never use a bare ticket key, branch name, or generic verb ("Work on", "Fix issue", "Help with") as the title. Add the ticket key only as a suffix after a real description, e.g. "Cache CI Gradle deps (FIA-3831)".
+- Skip this when the harness has no rename tool.
+
 ## Implement
 
 - Write the simplest clear solution that meets the success criteria, using the project's conventions.
