@@ -1,5 +1,113 @@
 [
   {
+    "slug": "claude-opus-4-8",
+    "name": "claude-opus-4-8",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "claude-sonnet-5-5",
+    "name": "claude-sonnet-5-5",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "claude-sonnet-5",
+    "name": "claude-sonnet-5",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "slug": "gpt-5.6-sol",
     "name": "gpt-5.6-sol",
     "capabilities": {
@@ -36,8 +144,188 @@
     }
   },
   {
+    "slug": "gpt-5.6-luna",
+    "name": "gpt-5.6-luna",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "slug": "gpt-6.1-sol",
     "name": "gpt-6.1-sol",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-6.1-terra",
+    "name": "gpt-6.1-terra",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-6.2-sol",
+    "name": "gpt-6.2-sol",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-6.2-astra",
+    "name": "gpt-6.2-astra",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-6.3-astra",
+    "name": "gpt-6.3-astra",
     "capabilities": {
       "optionDescriptors": [
         {
@@ -144,8 +432,296 @@
     }
   },
   {
+    "slug": "gpt-6-chat-thinking",
+    "name": "gpt-6-chat-thinking",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-image-1.5",
+    "name": "gpt-image-1.5",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-image-2",
+    "name": "gpt-image-2",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
     "slug": "gpt-image-2.5",
     "name": "gpt-image-2.5",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-image-2.5-flare",
+    "name": "gpt-image-2.5-flare",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-image-2.5-sunburst",
+    "name": "gpt-image-2.5-sunburst",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-image-2.6",
+    "name": "gpt-image-2.6",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-image-2.6-flare",
+    "name": "gpt-image-2.6-flare",
+    "capabilities": {
+      "optionDescriptors": [
+        {
+          "id": "effort",
+          "label": "Reasoning",
+          "type": "select",
+          "options": [
+            {
+              "id": "low",
+              "label": "Low"
+            },
+            {
+              "id": "medium",
+              "label": "Medium",
+              "isDefault": true
+            },
+            {
+              "id": "high",
+              "label": "High"
+            },
+            {
+              "id": "xhigh",
+              "label": "Extra High"
+            },
+            {
+              "id": "max",
+              "label": "Max"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gpt-image-2.6-sunburst",
+    "name": "gpt-image-2.6-sunburst",
     "capabilities": {
       "optionDescriptors": [
         {
