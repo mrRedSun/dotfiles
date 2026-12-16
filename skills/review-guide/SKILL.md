@@ -13,7 +13,7 @@ Work in a private scratch directory, `/tmp/review-guides/<repo>-<number>/` with 
 
 ```bash
 head=$(git rev-parse --verify 'HEAD^{commit}')
-base=$(git merge-base origin/<target branch> "$head")
+git fetch -q origin <target branch> && base=$(git merge-base origin/<target branch> "$head")
 git -c core.quotePath=true -c core.attributesFile=/dev/null \
   -c diff.suppressBlankEmpty=false diff --no-color --no-ext-diff \
   --no-textconv --diff-algorithm=myers --indent-heuristic \
