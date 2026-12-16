@@ -114,6 +114,12 @@ for i in "${!SKILL_TARGET_DIRS[@]}"; do
   done
 done
 
+# The redrop CLI ships its own skill and refreshes it on self-update.
+if command -v redrop >/dev/null 2>&1; then
+  say "📦 Installing the redrop skill from the redrop CLI..."
+  redrop skill install || say "⚠️  redrop skill install failed; run it by hand."
+fi
+
 say "📝 Linking shared agent instructions..."
 link_file "$AGENT_RULES" "$HOME/.claude/AGENTS.md"
 link_file "$AGENT_RULES" "$HOME/.codex/AGENTS.md"
