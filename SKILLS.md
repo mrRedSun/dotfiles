@@ -20,7 +20,7 @@ These are the reusable, project-independent skills included in this repository.
 | `redrop` | Publish reports, pages, files, and static sites as private links with the `redrop` CLI. |
 | `resolving-merge-conflicts` | Resolve Git merge or rebase conflicts while preserving intent. |
 | `retro` | Review a finished session and propose environment fixes: checks, navigation pointers, standards (`/retro`). |
-| `review-guide` | Publish a redrop review guide for a PR or MR, link it at the top of the description, and read the reviewer's answers. |
+| `review-guide` | Publish a redrop review guide for a PR or MR, give its link to the developer, and read their answers. |
 | `show-me-your-work` | Keep a decision log for long-running or unattended work. |
 | `swarm` | Split work across parallel agents and combine their findings. |
 | `tdd` | Write a focused failing regression test before fixing a bug when practical. |
