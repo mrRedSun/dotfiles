@@ -54,6 +54,7 @@ When you are the delegated agent, your parent reads only your final report, and 
 - For a bug fix, rerun the reproduction and confirm the original failure is gone.
 - Report what passed, failed, or could not run, and any success criteria still unverified.
 - PR descriptions and final reports list every change, including small cleanups made under ownership.
+- After opening a pull or merge request, publish its review guide with the `review-guide` skill and link it at the top of the description.
 - Write for an intelligent reader who has not seen your tool calls, reasoning, or files. Put the key points first, so each message stands on its own. Use plain words and full sentences, and name things the way any reader would: no terms or abbreviations coined during the work. Use prose where ideas connect and bullets for separate items.
 
 ## Attribution

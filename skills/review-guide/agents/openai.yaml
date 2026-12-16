@@ -1,0 +1,3 @@
+interface:
+  display_name: "review-guide"
+  short_description: "Publish a PR review guide with redrop"
