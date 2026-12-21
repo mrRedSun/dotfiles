@@ -56,6 +56,7 @@ When you are the delegated agent, your parent reads only your final report, and 
 - PR descriptions and final reports list every change, including small cleanups made under ownership.
 - After opening a pull or merge request, publish its review guide with the `review-guide` skill and give the link to the developer only.
 - Write for an intelligent reader who has not seen your tool calls, reasoning, or files. Put the key points first, so each message stands on its own. Use plain words and full sentences, and name things the way any reader would: no terms or abbreviations coined during the work. Use prose where ideas connect and bullets for separate items.
+- Link what you name. In every message to the user, especially the last one of a turn, make each repository, pull/merge request, issue, commit, branch, CI run, release, package, deployed page, artifact, thread, and local file you mention a link the first time it appears: `[PR #4](https://github.com/owner/repo/pull/4)`, `[owner/repo](https://github.com/owner/repo)`, `[config.yaml](/abs/path/config.yaml)`. Use full URLs and absolute paths, never a bare name, number, or short SHA. When you cannot get the URL, say so instead of leaving the reference unlinked.
 
 ## Attribution
 
