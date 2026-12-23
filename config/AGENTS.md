@@ -40,12 +40,7 @@ When the harness lets you rename the current thread or session (for example T3 C
 
 ## Delegated work
 
-When you hand work to another agent:
-
-- Write the brief so the child never needs to ask: grant in it every permission the work needs (named dependencies at exact versions, pushes, PRs), say which decisions are the child's own, and tell it to end with a report that names any blocker and the exact question, rather than waiting for an answer.
-- State the expected duration in the brief and check on the child every 15 minutes or sooner. At each check, read its thread and its pending requests directly; status summaries can hide open questions and approvals.
-- Treat a child with no new activity for 15 minutes as stalled and find the cause in that same check. Answer questions within your authority, pass the rest to the user right away, and restart the work when the child cannot continue.
-- When a child fails on a rate or usage limit, read the reset time, then move the work to a provider with quota or keep a timer running until the reset. Every delegated task stays owned until it finishes.
+When you hand work to another agent, load the `delegated-work` skill before the first launch or resume and follow it until the last delegate has finished. It covers the brief, proving that the child started, the alarm that wakes you, and clearing a stall.
 
 When you are the delegated agent, your parent reads only your final report, and nobody answers questions mid-task. Finish everything that does not depend on the blocked decision, then end with a report that names the blocker and the exact question.
 
