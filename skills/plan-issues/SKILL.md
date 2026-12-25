@@ -80,7 +80,7 @@ The public interfaces to test at, as agreed in the grilling.
 Traps, failed approaches, access that is needed and where it is described.
 ```
 
-Leave out a section that has nothing to say. Put the user's own requirements in as they said them, translated into criteria, and mark your assumptions as assumptions. Issues are read by everyone with access to the repository: name where a secret or a private address is kept, never its value.
+Leave out a section that has nothing to say. Translate what the user asked for into neutral requirements and criteria in your own words, keep every detail of it, and mark your assumptions as assumptions. Their chat messages stay private: "Decided by the owner on 2026-03-01: comments are not folded" is enough. Issues are read by everyone with access to the repository: name where a secret or a private address is kept, never its value.
 
 Then read each issue cold: list what the reader would have to ask or guess, and write the answers in. Open every link as that reader: a local branch, a scratch file, or a private note has to be pushed or written into the issue first. Done when that list is empty for every unblocked issue.
 
