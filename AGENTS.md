@@ -13,7 +13,7 @@ Personal dotfiles for macOS and Linux. There is no build system, linter, or test
 - `scripts/linux/<module>.sh` — Linux-only modules (`packages`, `android-sdk`, `defaults`).
 - `Brewfile` — curated Homebrew/mas package list used by `scripts/macos/packages.sh`. When a cask fails because stale files occupy its artifact paths, the module moves those files into the backup directory and reinstalls the cask.
 - `zsh/`, `git/`, `config/` — config files symlinked into `$HOME` by the modules.
-- `tests/docker-install-test.sh <image>` — end-to-end install test in a fresh container (create user, login, clone, install, assert, cleanup); used by `.github/workflows/docker-tests.yml` on `ubuntu:24.04` and `fedora:latest`.
+- `tests/docker-install-test.sh <image>` — end-to-end install test in a fresh container (create user, login, clone, install, assert, cleanup); used by `.github/workflows/docker-tests.yml` on `ubuntu:24.04`. The workflow runs for every PR and push to `main` so its required check is always reported, but runs the test only when a path listed in its `inputs` step changed. Add new installer inputs to that list.
 
 ## Conventions
 
