@@ -18,13 +18,13 @@ These are the reusable, project-independent skills included in this repository.
 | `handoff` | Turn the current work into a continuation document for another agent. |
 | `how` | Explain runtime flow, ownership, and architecture in an unfamiliar codebase. |
 | `interrogate` | Run independent adversarial reviews and synthesize their findings. |
-| `plan-issues` | Plan development as GitHub issues with scope, dependencies, and acceptance criteria that anyone can pick up. |
+| `plan-issues` | Grill a feature, get its ticket list approved, and plan it as GitHub issues that anyone can pick up. |
 | `resolving-merge-conflicts` | Resolve Git merge or rebase conflicts while preserving intent. |
 | `retro` | Review a finished session and propose environment fixes: checks, navigation pointers, standards (`/retro`). |
 | `review-guide` | Publish a redrop review guide for a PR or MR, give its link to the developer, and read their answers. |
 | `show-me-your-work` | Keep a decision log for long-running or unattended work. |
 | `swarm` | Split work across parallel agents and combine their findings. |
-| `tdd` | Write a focused failing regression test before fixing a bug when practical. |
+| `tdd` | Build features and fix bugs test-first, one slice at a time, at agreed seams. |
 | `teach` | Combine how and why into one clear explanation. |
 | `technical-writing` | Write and review concise, structured technical documentation. |
 | `why` | Investigate the historical reason for code or design decisions using available evidence. |
