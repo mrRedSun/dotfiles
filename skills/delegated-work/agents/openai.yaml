@@ -1,0 +1,3 @@
+interface:
+  display_name: "delegated-work"
+  short_description: "Keep delegated agents from stalling unnoticed"

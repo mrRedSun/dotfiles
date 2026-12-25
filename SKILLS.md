@@ -9,6 +9,7 @@ These are the reusable, project-independent skills included in this repository.
 | `blast-radius` | Find what a change could break outside the diff and verify its key safety assumption. |
 | `bro` | Re-pitch the previous response with enough context and plain language. |
 | `code-review` | Review a diff against documented coding standards and the originating spec with parallel sub-agents. |
+| `delegated-work` | Prove that delegated agents started, watch them, and clear stalls and rate-limit holds. |
 | `diagnosing-bugs` | Reproduce, narrow, instrument, fix, and verify difficult bugs. |
 | `domain-modeling` | Challenge terminology, keep `GLOSSARY.md` current, and record hard-to-reverse decisions as ADRs. |
 | `grill-me` | Manually start a grilling session (`/grill-me`). |
