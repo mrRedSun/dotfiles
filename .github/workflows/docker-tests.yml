@@ -1,9 +1,37 @@
 name: Docker install tests
 
+# The paths lists name what the Linux install and its test read. Add new
+# installer inputs to both lists, or changes to them will not be tested.
 on:
   push:
-    branches: ["**"]
+    branches: [main]
+    paths:
+      - install.sh
+      - scripts/lib.sh
+      - scripts/common/**
+      - scripts/linux/**
+      - zsh/**
+      - git/**
+      - config/nvim/**
+      - config/tmux/**
+      - config/t3code/**
+      - tests/**
+      - .github/workflows/docker-tests.yml
+      - "!**.md"
   pull_request:
+    paths:
+      - install.sh
+      - scripts/lib.sh
+      - scripts/common/**
+      - scripts/linux/**
+      - zsh/**
+      - git/**
+      - config/nvim/**
+      - config/tmux/**
+      - config/t3code/**
+      - tests/**
+      - .github/workflows/docker-tests.yml
+      - "!**.md"
   workflow_dispatch:
 
 jobs:

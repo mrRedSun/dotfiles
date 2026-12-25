@@ -107,7 +107,7 @@ Rectangle Pro has no command-line import. Import `config/rectangle-pro/Rectangle
 
 ## Run the install tests
 
-Every push runs the installer end-to-end in Docker on `ubuntu:24.04` and `fedora:latest` (`.github/workflows/docker-tests.yml`). Each run spawns a fresh container, creates a test user, logs in, clones the repo, runs the full install with the Android SDK, checks the results and an idempotent re-run, then deletes the container. To run the test locally without the Android download:
+Pull requests and pushes to `main` that change installer inputs run the installer end-to-end in Docker on `ubuntu:24.04` (`.github/workflows/docker-tests.yml`, which lists those paths). You can also start it by hand from the Actions tab; a manual run skips the Android SDK. Each automatic run spawns a fresh container, creates a test user, logs in, clones the repo, runs the full install with the Android SDK, checks the results and an idempotent re-run, then deletes the container. To run the test locally without the Android download:
 
 ```sh
 SKIP_ANDROID=1 ./tests/docker-install-test.sh ubuntu:24.04
