@@ -1,6 +1,8 @@
+# shellcheck shell=bash
 # Shared helpers for the installer and its modules. Source this file; never
 # execute it directly.
 
+# shellcheck disable=SC2034 # read by the modules that source this file
 DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 BACKUP_DIR="${DOTFILES_BACKUP_DIR:-$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)}"
 

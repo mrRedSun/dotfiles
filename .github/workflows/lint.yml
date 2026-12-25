@@ -1,0 +1,23 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install lint tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck zsh
+
+      - name: Lint
+        run: ./tests/lint.sh

@@ -33,8 +33,10 @@ capture() {
 
 step "Open the app at http://localhost:3000 and sign in."
 
+ERRORED=""
 capture ERRORED "Click the 'Export' button. Did it throw an error? (y/n)"
 
+ERROR_MSG=""
 capture ERROR_MSG "Paste the error message (or 'none'):"
 
 # --- edit above ---------------------------------------------------------

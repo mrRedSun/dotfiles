@@ -31,3 +31,9 @@ Group code around domain knowledge and ownership. Methods that run at different 
 A pass-through method forwards the same arguments to another method with the same shape. It adds a layer without hiding complexity.
 
 Remove it or move responsibility to the module that can complete the operation. Keep a forwarding boundary only when it adds policy, adaptation, or a distinct abstraction.
+
+## Representable illegal state
+
+The types admit combinations that the domain forbids: booleans that exclude each other, optional fields that are only valid together, a status string beside data that belongs to one status. Every caller then has to know the rule.
+
+Replace them with a discriminated union in which each case carries exactly its own data.

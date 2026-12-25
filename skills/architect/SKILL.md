@@ -32,6 +32,8 @@ Run the **arena** skill with the design-sketch task and the Phase A grounding ar
 
 Use `fable`, `opus`, and `sonnet` as runners (Claude Code exposes only Claude-family models; diversity comes from independent contexts).
 
+Load the **protective-coding** skill before sketching. Its type and boundary rules bind every candidate: states and errors are discriminated unions, the core is pure, and outside data is parsed at the edge.
+
 Design it twice. Require at least two structurally distinct candidates before synthesis, even when the first looks sufficient. This is the **exhaust-the-design-space** principle skill made concrete. Whole-shape alternatives, not point fixes inside one shape.
 
 Screen every candidate against [`references/design-red-flags.md`](references/design-red-flags.md) before synthesis. Reject or revise shallow modules, information leakage, temporal decomposition, and pass-through methods.
@@ -52,7 +54,7 @@ If the human pushes back on the shape (in a checkpoint or after the fact), treat
 
 ## Phase D: Implement against the sketch
 
-Replace `not implemented` bodies with code, pseudocode with logic. The synthesized sketch is the contract.
+Replace `not implemented` bodies with code, pseudocode with logic, following the **protective-coding** skill. The synthesized sketch is the contract.
 
 Deviations from the sketch are signal worth surfacing, not friction to absorb silently. If a function needs a parameter the sketch didn't anticipate, ask whether the sketch was wrong, the requirement was missed, or the implementation is overreaching. Surface it; don't bolt it on.
 

@@ -115,29 +115,32 @@ fi
 
 say ""
 say "🔎 Verifying results..."
-check "login shell is zsh" exec_root "[[ \"\$(getent passwd $TEST_USER | cut -d: -f7)\" == */zsh ]]"
-check "~/.zshrc linked to repo" exec_user '[[ "$(readlink ~/.zshrc)" == */dotfiles/zsh/.zshrc ]]'
-check "~/.zprofile linked to repo" exec_user '[[ "$(readlink ~/.zprofile)" == */dotfiles/zsh/.zprofile ]]'
-check "~/.gitconfig linked to repo" exec_user '[[ "$(readlink ~/.gitconfig)" == */dotfiles/git/.gitconfig ]]'
-check "~/.config/nvim linked to repo" exec_user '[[ "$(readlink ~/.config/nvim)" == */dotfiles/config/nvim ]]'
-check "Oh My Zsh installed" exec_user '[[ -f ~/.oh-my-zsh/oh-my-zsh.sh ]]'
-check "zsh-vi-mode plugin" exec_user '[[ -d ~/.oh-my-zsh/custom/plugins/zsh-vi-mode ]]'
-check "zsh-autosuggestions plugin" exec_user '[[ -d ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions ]]'
-check "zsh-syntax-highlighting plugin" exec_user '[[ -d ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting ]]'
-check "AI skills linked for Claude Code" exec_user '[[ -L ~/.claude/skills/why ]]'
-check "AI skills linked for Codex/OpenCode" exec_user '[[ -L ~/.agents/skills/why ]]'
-check "Claude instructions linked" exec_user '[[ -L ~/.claude/AGENTS.md && "$(readlink ~/.claude/AGENTS.md)" == "$HOME/Projects/dotfiles/config/AGENTS.md" ]]'
-check "Legacy Claude instructions absent" exec_user '[[ ! -e ~/.claude/CLAUDE.md && ! -L ~/.claude/CLAUDE.md ]]'
-check "Codex instructions linked" exec_user '[[ -L ~/.codex/AGENTS.md && "$(readlink ~/.codex/AGENTS.md)" == "$HOME/Projects/dotfiles/config/AGENTS.md" ]]'
-check "zsh login shell loads .zprofile (ANDROID_HOME)" exec_login '[[ -n "$ANDROID_HOME" ]]'
-check "non-login zsh loads tool paths and Oh My Zsh" exec_user 'env -i HOME="$HOME" USER="$USER" TERM=xterm-256color PATH=/usr/bin:/bin zsh -ic '\''[[ "$ANDROID_HOME" == "$HOME/Android/Sdk" && "$ZSH" == "$HOME/.oh-my-zsh" && ":$PATH:" == *":$HOME/fvm/bin:"* && ":$PATH:" == *":$HOME/.local/bin:"* ]] && whence -w omz'\'''
-check "Neovim meets LazyVim minimum version" exec_login 'nvim --clean --headless '\''+lua if vim.fn.has("nvim-0.11.2") == 0 then os.exit(1) end'\'' +qa'
-check "RTK installed" exec_login 'rtk --version'
-check "git works" exec_user 'git --version'
+# shellcheck disable=SC2016 # the quoted commands expand inside the container
+{
+  check "login shell is zsh" exec_root "[[ \"\$(getent passwd $TEST_USER | cut -d: -f7)\" == */zsh ]]"
+  check ".zshrc linked to repo" exec_user '[[ "$(readlink ~/.zshrc)" == */dotfiles/zsh/.zshrc ]]'
+  check ".zprofile linked to repo" exec_user '[[ "$(readlink ~/.zprofile)" == */dotfiles/zsh/.zprofile ]]'
+  check ".gitconfig linked to repo" exec_user '[[ "$(readlink ~/.gitconfig)" == */dotfiles/git/.gitconfig ]]'
+  check ".config/nvim linked to repo" exec_user '[[ "$(readlink ~/.config/nvim)" == */dotfiles/config/nvim ]]'
+  check "Oh My Zsh installed" exec_user '[[ -f ~/.oh-my-zsh/oh-my-zsh.sh ]]'
+  check "zsh-vi-mode plugin" exec_user '[[ -d ~/.oh-my-zsh/custom/plugins/zsh-vi-mode ]]'
+  check "zsh-autosuggestions plugin" exec_user '[[ -d ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions ]]'
+  check "zsh-syntax-highlighting plugin" exec_user '[[ -d ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting ]]'
+  check "AI skills linked for Claude Code" exec_user '[[ -L ~/.claude/skills/why ]]'
+  check "AI skills linked for Codex/OpenCode" exec_user '[[ -L ~/.agents/skills/why ]]'
+  check "Claude instructions linked" exec_user '[[ -L ~/.claude/AGENTS.md && "$(readlink ~/.claude/AGENTS.md)" == "$HOME/Projects/dotfiles/config/AGENTS.md" ]]'
+  check "Legacy Claude instructions absent" exec_user '[[ ! -e ~/.claude/CLAUDE.md && ! -L ~/.claude/CLAUDE.md ]]'
+  check "Codex instructions linked" exec_user '[[ -L ~/.codex/AGENTS.md && "$(readlink ~/.codex/AGENTS.md)" == "$HOME/Projects/dotfiles/config/AGENTS.md" ]]'
+  check "zsh login shell loads .zprofile (ANDROID_HOME)" exec_login '[[ -n "$ANDROID_HOME" ]]'
+  check "non-login zsh loads tool paths and Oh My Zsh" exec_user 'env -i HOME="$HOME" USER="$USER" TERM=xterm-256color PATH=/usr/bin:/bin zsh -ic '\''[[ "$ANDROID_HOME" == "$HOME/Android/Sdk" && "$ZSH" == "$HOME/.oh-my-zsh" && ":$PATH:" == *":$HOME/fvm/bin:"* && ":$PATH:" == *":$HOME/.local/bin:"* ]] && whence -w omz'\'''
+  check "Neovim meets LazyVim minimum version" exec_login 'nvim --clean --headless '\''+lua if vim.fn.has("nvim-0.11.2") == 0 then os.exit(1) end'\'' +qa'
+  check "RTK installed" exec_login 'rtk --version'
+  check "git works" exec_user 'git --version'
+}
 
 if [[ "${SKIP_ANDROID:-0}" != "1" ]]; then
   check "Android cmdline-tools sdkmanager" exec_user '[[ -x ~/Android/Sdk/cmdline-tools/latest/bin/sdkmanager ]]'
-  check "Android emulator AVD created" exec_user '~/Android/Sdk/cmdline-tools/latest/bin/avdmanager list avd | grep -q "Name: Pixel_9_API_35"'
+  check "Android emulator AVD created" exec_user 'cd ~ && ./Android/Sdk/cmdline-tools/latest/bin/avdmanager list avd | grep -q "Name: Pixel_9_API_35"'
 fi
 
 say ""

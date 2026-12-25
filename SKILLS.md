@@ -19,6 +19,7 @@ These are the reusable, project-independent skills included in this repository.
 | `how` | Explain runtime flow, ownership, and architecture in an unfamiliar codebase. |
 | `interrogate` | Run independent adversarial reviews and synthesize their findings. |
 | `plan-issues` | Grill a feature, get its ticket list approved, and plan it as GitHub issues that anyone can pick up. |
+| `protective-coding` | Write and review code with strict lints, discriminated unions, a functional core, and parsing at boundaries. |
 | `resolving-merge-conflicts` | Resolve Git merge or rebase conflicts while preserving intent. |
 | `retro` | Review a finished session and propose environment fixes: checks, navigation pointers, standards (`/retro`). |
 | `review-guide` | Publish a redrop review guide for a PR or MR, give its link to the developer, and read their answers. |

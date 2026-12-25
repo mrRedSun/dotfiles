@@ -1,0 +1,8 @@
+# Read by ShellCheck for every script in this repository. All severities fail.
+external-sources=true
+source-path=SCRIPTDIR
+enable=avoid-nullary-conditions
+enable=avoid-negated-conditions
+enable=check-unassigned-uppercase
+enable=deprecate-which
+enable=require-double-brackets

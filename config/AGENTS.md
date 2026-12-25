@@ -28,8 +28,17 @@ When the user asks you to develop something in a repository on GitHub, or to pla
 ## Implement
 
 - Write the simplest clear solution that meets the success criteria, using the project's conventions.
-- Tie each abstraction, option, and error-handling path to a concrete use case in the current request.
+- Tie each abstraction and option to a concrete use case in the current request.
 - When adding a dependency, tool, runtime, or CI action, look up its latest stable release from the registry or upstream (`npm view <pkg> version`, PyPI, GitHub releases, etc.) and start from that version, using its current docs for the API. Treat versions from memory or local caches as stale until checked.
+
+## Code protectively
+
+Load the `protective-coding` skill before you write, change, or review code, in every language, and meet its "Done" list before you call the work finished. The core of it:
+
+- Lints and type checks run in their strictest mode with zero warnings. Resolve a finding in the code; weakening a rule is the user's decision.
+- Alternatives are discriminated unions, matched exhaustively, so that illegal states cannot be written down.
+- Decisions are pure functions over immutable values. I/O stays in a thin outer layer.
+- Outside data is parsed into domain types once, at the edge. Expected failures are typed values, and every external call has a timeout.
 
 ## Finish the work
 
@@ -51,6 +60,7 @@ When you are the delegated agent, your parent reads only your final report, and 
 ## Verify and report
 
 - For a bug fix, rerun the reproduction and confirm the original failure is gone.
+- Run the repository's full check command (format, lint, types, tests) before reporting work as done.
 - Report what passed, failed, or could not run, and any success criteria still unverified.
 - PR descriptions and final reports list every change, including small cleanups made under ownership.
 - After opening a pull or merge request, publish its review guide with the `review-guide` skill and give the link to the developer only.

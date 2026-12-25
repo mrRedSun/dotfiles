@@ -9,6 +9,8 @@ TDD is the red → green loop. This skill is the reference that makes that loop 
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 
+Call the Skill tool for `protective-coding` before the first implementation: its rules shape the code that turns a test green.
+
 ## What a good test is
 
 Tests verify behavior through public interfaces, not implementation details. Code can change entirely; tests shouldn't. A good test reads like a specification: "user can checkout with valid cart" tells you exactly what capability exists, and it survives refactors because it doesn't care about internal structure.
@@ -35,6 +37,7 @@ A **seam** is the public boundary you test at: the interface where you observe b
 ## Rules of the loop
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **Green includes the lints.** A cycle ends when the test passes and the linter and type checker report nothing on the files you touched.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **A bug fix starts with its regression test.** It fails for the reported reason before the fix and passes after it.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.

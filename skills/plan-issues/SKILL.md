@@ -18,7 +18,7 @@ A message with several requests is sorted request by request. When you cannot te
 
 Read the repository's plan, ADRs, glossary, and its issues and pull requests, open and closed. Reuse what covers part of the request: edit that issue instead of opening a second one. When a plan document already lists the tasks, move the tasks into issues and leave the document with the goals and a link.
 
-A new project needs its repository first. Create it with the owner's default visibility, private when none is stated.
+A new project needs its repository first. Create it with the owner's default visibility, private when none is stated. Its first slice includes the strict check command and the CI gate from the `protective-coding` skill. An existing repository without them is a gap: propose an issue for it.
 
 Done when each part of the request maps to an existing issue or to a gap.
 
@@ -100,7 +100,7 @@ Use the labels and milestones the repository already has. Done when the relation
 
 - **One feature in progress per repository.** A new feature is grilled and planned while the current one is built, and its slices start when the current one has shipped or the user puts it first. Small fixes may go alongside.
 - **At most three agents at a time** per repository, on unblocked slices. Finished work waiting for review comes before a new launch.
-- **A fresh context for each slice.** Its agent gets the issue's URL, and builds with the `tdd` skill at the agreed seams.
+- **A fresh context for each slice.** Its agent gets the issue's URL, and builds with the `tdd` and `protective-coding` skills at the agreed seams.
 - **One thread per feature.** When the feature has shipped, the thread is finished, and the next feature starts in a new one.
 
 The issues hold the status: what is running, what is next, what failed. Keep no second copy in notes or memory.

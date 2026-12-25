@@ -13,6 +13,8 @@ Don't mock:
 - Internal collaborators
 - Anything you control
 
+Code that needs many mocks usually mixes decisions with I/O. Move the decision into a pure function and test it with plain values; what is left at the boundary needs few mocks.
+
 ## Designing for Mockability
 
 At system boundaries, design interfaces that are easy to mock:
