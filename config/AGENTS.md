@@ -50,10 +50,11 @@ Load the `protective-coding` skill before you write, change, or review code, in 
 - Confirm risky or destructive actions before taking them.
 - Bound every wait for an answer or approval to 10 minutes. When it runs out and no independent work remains, end the turn with a report: what is done, what is blocked, and the exact question to answer.
 - Put a timeout on every blocking command and wait, sized to its expected run time.
+- Wait at no token cost. Every scheduled wake-up reloads the whole conversation, so create a repeating one (an interval task, a loop) only when the user asks for that schedule. Otherwise let the change take effect at the next natural occasion, or have a plain script watch the condition and wake you once, when it is met.
 
 ## Delegated work
 
-When you hand work to another agent, load the `delegated-work` skill before the first launch or resume and follow it until the last delegate has finished. It covers the brief, proving that the child started, the alarm that wakes you, and clearing a stall.
+When you hand work to another agent, load the `delegated-work` skill before the first launch or resume and follow it until the last delegate has finished. It covers the brief, proving that the child started, the single late check, and clearing a stall.
 
 When you are the delegated agent, your parent reads only your final report, and nobody answers questions mid-task. Finish everything that does not depend on the blocked decision, then end with a report that names the blocker and the exact question.
 
