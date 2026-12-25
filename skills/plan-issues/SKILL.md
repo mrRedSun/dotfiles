@@ -1,0 +1,83 @@
+---
+name: plan-issues
+description: Plan development as GitHub issues that another person or agent can pick up cold, with scope, acceptance criteria, and dependencies. Use when the user asks to build or change something in a repository, when planning a new project or its next phase, and when resuming, delegating, or handing off work that has issues.
+---
+
+# Plan issues
+
+The issues are the plan. An issue is **cold** when someone who has only the repository and that issue can finish the work: no chat, no memory of this session, no question to ask first. Every issue you write is cold, and stays cold while the work moves.
+
+The user's request to develop something is the permission to create its issues. Create them before the first edit, then carry on with the work.
+
+## 1. Survey
+
+Read the repository's plan, ADRs, glossary, and its issues and pull requests, open and closed. Reuse what covers part of the request: edit that issue instead of opening a second one. When a plan document already lists the tasks, move the tasks into issues and leave the document with the goals and a link.
+
+A new project needs its repository first. Create it with the owner's default visibility, private when none is stated.
+
+Done when each part of the request maps to an existing issue or to a gap.
+
+## 2. Slice
+
+Cut the gaps into **tracer bullets**: each issue is one pull request that leaves the default branch working and has a result somebody can see or run. Work that fits one pull request is one issue. Larger work gets a parent issue that holds the goal, the decisions that bind all slices, and what is out of scope; the slices are its sub-issues.
+
+An open decision is an issue of its own: the question, the options with their costs, your recommendation, and who decides. It blocks the slices that need the answer, and only those.
+
+For a later phase whose details depend on earlier results, write one issue with the goal and what has to be known first. Slice it when it is next.
+
+## 3. Draw the edges
+
+A is **blocked by** B when A cannot start, or cannot be verified, without B's merged result: a contract, a schema, a decision. Preferred order goes in the parent's text. An edge on a parent does not reach its sub-issues, so put it on each one that needs it. Two slices that would edit the same code heavily get an edge or a different cut.
+
+Done when at least one issue is unblocked, there is no cycle, and each edge can name what crosses it.
+
+## 4. Write each issue
+
+Title: the result, in plain words ("Admins can revoke an invite"). Body:
+
+```markdown
+## Outcome
+What is true for whom when this is done, and why it matters.
+
+## Context
+Links to the code, documents, ADRs, and earlier pull requests to read first, and what each one tells you.
+Decisions already made, with the reason, and who made them.
+
+## Scope
+- What to build or change, exactly: behaviour, names, limits, error cases, the files or modules to start in.
+
+Out of scope: what a reader might add, and the issue that covers it.
+
+## Dependencies
+- Blocked by #12: needs its `InviteStore` contract.
+
+## Acceptance criteria
+- [ ] One observable fact per line, with the command or the steps that show it.
+
+## Notes
+Traps, failed approaches, access that is needed and where it is described.
+```
+
+Leave out a section that has nothing to say. Put the user's own requirements in as they said them, translated into criteria, and mark your assumptions as assumptions. Issues are read by everyone with access to the repository: name where a secret or a private address is kept, never its value.
+
+Then read each issue cold: list what the reader would have to ask or guess, and write the answers in. Open every link as that reader: a local branch, a scratch file, or a private note has to be pushed or written into the issue first. Done when that list is empty for every unblocked issue.
+
+## 5. Create them
+
+Create parents first and blockers before what they block, so that every number exists when it is needed; edit in the numbers of issues that came later. Record the relations in GitHub's own fields as well as in the text, because the fields are what tools read:
+
+```sh
+gh issue create --title "…" --body-file issue.md --parent 10 --blocked-by 12,13
+gh issue edit 14 --add-blocked-by 12
+gh issue view 14 --json number,title,parent,blockedBy,blocking,subIssues
+```
+
+Use the labels and milestones the repository already has. Done when the relations read back from GitHub match the ones you drew. Tell the user the list, with links, what can start now, and which decisions wait for them.
+
+## 6. Keep them cold
+
+- **Start:** take an unblocked issue, assign it, and comment with the branch. When you delegate it, the issue's URL is the task; the brief adds only what concerns this run, such as permissions and the report you want.
+- **Change:** when scope or a decision changes, edit the body, and say in a comment what changed and why.
+- **Discover:** work outside the scope becomes a new issue with its edges.
+- **Stop:** whenever work pauses before the merge, comment with the branch and last commit, which criteria are met, what is left, what failed, and the next step.
+- **Finish:** the pull request says `Closes #14`. After the merge, check every criterion, see that the issue closed, and look at what it unblocked. Close the parent when its own outcome holds.

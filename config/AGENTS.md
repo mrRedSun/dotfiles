@@ -21,6 +21,10 @@ When the harness lets you rename the current thread or session (for example T3 C
 - Never use a bare ticket key, branch name, or generic verb ("Work on", "Fix issue", "Help with") as the title. Add the ticket key only as a suffix after a real description, e.g. "Cache CI Gradle deps (FIA-3831)".
 - Skip this when the harness has no rename tool.
 
+## Plan in issues
+
+When the user asks you to develop something in a repository on GitHub, or to plan a project, load the `plan-issues` skill before the first edit and keep the issues current until the work is merged. When you were handed an issue, work from it and follow the skill's last section.
+
 ## Implement
 
 - Write the simplest clear solution that meets the success criteria, using the project's conventions.
