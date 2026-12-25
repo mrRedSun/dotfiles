@@ -1,0 +1,3 @@
+interface:
+  display_name: "Protective Coding"
+  short_description: "Strict lints, unions, and a functional core"

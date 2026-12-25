@@ -3,7 +3,7 @@
 # Usage: log.sh <logfile> <phase> <decision> <why> <evidence> <result>
 set -euo pipefail
 
-if [ "$#" -ne 6 ]; then
+if [[ "$#" -ne 6 ]]; then
 	printf 'usage: log.sh <logfile> <phase> <decision> <why> <evidence> <result>\n' >&2
 	exit 1
 fi
@@ -12,11 +12,11 @@ logfile="$1"
 shift
 
 logdir="$(dirname "$logfile")"
-if [ -n "$logdir" ] && [ "$logdir" != "." ] && [ ! -d "$logdir" ]; then
+if [[ -n "$logdir" && "$logdir" != "." && ! -d "$logdir" ]]; then
 	mkdir -p "$logdir"
 fi
 
-if [ ! -f "$logfile" ]; then
+if [[ ! -f "$logfile" ]]; then
 	printf 'ts\tphase\tdecision\twhy\tevidence\tresult\n' > "$logfile"
 fi
 
