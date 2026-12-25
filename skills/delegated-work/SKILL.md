@@ -21,15 +21,15 @@ Do this in the same turn as every launch and every resume:
 
 A run queued behind another turn of the same thread is proven by the turn in front of it. Done when each delegate you launched is live or being handled as stalled.
 
-## 3. Set the alarm
+## 3. Set one late check
 
-Your turn ends while the child works, and a stalled child sends nothing. Something else has to wake you:
+A child that finishes, fails or is cancelled wakes your thread by itself. A stalled child, or one with an open question, sends nothing. Every wake-up reloads your whole conversation, so spend one on that risk, not a series:
 
-1. Before ending the turn, create one alarm for all your live delegates: `schedule_task` with an `interval` of 30 minutes and `bindToCurrentThread: true`. Its prompt lists each delegate's thread, environment and task id, and says to run this step.
-2. At each alarm, read every delegate's latest activity and its `pendingRequestCount` in the thread itself; status summaries hide open questions and approvals. `t3_pending_request` shows a question's text. New activity since the last alarm: end the turn quietly. None, with no command that explains the silence: go to step 4.
-3. When the last delegate finishes or is cancelled, delete the alarm with `delete_scheduled_task`.
+1. Before ending the turn, create one check for all your live delegates: `schedule_task` with a `once` schedule and `bindToCurrentThread: true`, at twice the longest expected duration in the briefs and at least 2 hours away. Its prompt lists each delegate's thread, environment and task id, and says to run this step. A new launch moves this check; it does not add a second one.
+2. When it fires, read every delegate's latest activity and its `pendingRequestCount` in the thread itself; status summaries hide open questions and approvals. `t3_pending_request` shows a question's text. Working normally: set one more `once` check, twice as far away as the last. No activity, and no command that explains the silence: go to step 4.
+3. When the last delegate finishes or is cancelled, delete the check with `delete_scheduled_task`.
 
-Done when an alarm exists for as long as a delegate does.
+Done when exactly one check is pending while any delegate is live, and none afterwards.
 
 ## 4. Unblock a stall
 
@@ -38,7 +38,7 @@ Find the cause in the same turn:
 | What you see | Cause | Do |
 | --- | --- | --- |
 | A pending question or approval | The child is waiting for an answer | Answer within your authority, pass the rest to the user |
-| Failed on a rate or usage limit | Quota | Read the live quota at its source. If another allowed account or model has room, resume there. Otherwise set a `once` alarm for the reset |
+| Failed on a rate or usage limit | Quota | Read the live quota at its source. If another allowed account or model has room, resume there. Otherwise move the late check to the reset time |
 | `starting` or `queued`, no start time, no agent process | The orchestrator is holding the run | See below |
 | Started, then silent | A hung command or a dead process | Read the last item, check the process, then resume or replace |
 
