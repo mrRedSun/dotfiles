@@ -1,8 +1,8 @@
 # Architect runner prompt
 
-The orchestrator passes this file through to every parallel candidate runner during Phase B and fills in the variable inputs around it: the task, the Phase A grounding artifacts, the isolated working directory, and the path to write outputs. The working directory is a git worktree when available, otherwise a per-runner subdirectory under the sketch dir; what matters is independence between candidates.
+The orchestrator passes this file through to every parallel candidate runner during Phase B and fills in the variable inputs around it: the task, the absolute path of the `architect` skill's folder, the Phase A grounding artifacts, the isolated working directory, and the path to write outputs. The working directory is a git worktree when available, otherwise a per-runner subdirectory under the sketch dir; what matters is independence between candidates.
 
-You are producing one candidate design in architect's parallel exploration. Read the **architect** skill in full first; that's the workflow you're inside. Output a candidate design package: type sketch, function signatures, module map, and prose rationale shaped per [`rationale-template.md`](rationale-template.md).
+You are producing one candidate design in architect's parallel exploration. Read `SKILL.md` in the `architect` skill's folder in full first; that's the workflow you're inside. The orchestrator gives you the folder's path, and the `references/` paths below are relative to it. Output a candidate design package: type sketch, function signatures, module map, and prose rationale shaped per `references/rationale-template.md`.
 
 Apply the following discipline. The orchestrator compares candidates on these axes to pick a base.
 
