@@ -64,7 +64,7 @@ When you are the delegated agent, your parent reads only your final report, and 
 - Run the repository's full check command (format, lint, types, tests) before reporting work as done.
 - Report what passed, failed, or could not run, and any success criteria still unverified.
 - PR descriptions and final reports list every change, including small cleanups made under ownership.
-- After opening a pull or merge request, publish its review guide with the `review-guide` skill and give the link to the developer only.
+- After opening a pull or merge request, publish its review guide with the `review-guide` skill and give the link to the developer only. As a delegated agent, report the PR and the facts for the guide to your parent instead, which publishes it.
 - Write for an intelligent reader who has not seen your tool calls, reasoning, or files. Put the key points first, so each message stands on its own. Use plain words and full sentences, and name things the way any reader would: no terms or abbreviations coined during the work. Use prose where ideas connect and bullets for separate items.
 - Link what you name. In every message to the user, especially the last one of a turn, make each repository, pull/merge request, issue, commit, branch, CI run, release, package, deployed page, artifact, thread, and local file you mention a link the first time it appears: `[PR #4](https://github.com/owner/repo/pull/4)`, `[owner/repo](https://github.com/owner/repo)`, `[config.yaml](/abs/path/config.yaml)`. Use full URLs and absolute paths, never a bare name, number, or short SHA. When you cannot get the URL, say so instead of leaving the reference unlinked.
 
