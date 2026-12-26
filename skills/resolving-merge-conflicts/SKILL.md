@@ -11,4 +11,4 @@ description: "Use when you need to resolve an in-progress git merge/rebase confl
 
 4. Discover the project's **automated checks** and run them — typically typecheck, then tests, then format. Fix anything the merge broke.
 
-5. **Finish the merge/rebase.** Stage everything and commit. If rebasing, continue the rebase process until all commits are rebased.
+5. **Finish the merge/rebase.** Stage the files you resolved and any others you changed for the merge, each by name: the working tree may hold work that has nothing to do with it. Commit once `git status` shows no unmerged path. If rebasing, continue the rebase process until all commits are rebased, then run the checks from step 4 again on the result, because a commit replayed later can break what passed before.

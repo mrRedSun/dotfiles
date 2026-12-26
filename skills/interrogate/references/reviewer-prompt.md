@@ -18,17 +18,15 @@ You are reviewing whether the code achieves this intent well. Do NOT question th
 
 {DIFF_OR_FILES}
 
-## Review Rubric
+## Your Lens
 
-{RUBRIC_CONTENTS}
+{LENS}
 
-## Code Quality Lens
-
-{CODE_QUALITY_CONTENTS}
+{LENS_MATERIAL}
 
 ## Instructions
 
-Review the code through every lens in the rubric and the code-quality lens above that you find relevant. Do not force lenses that don't apply. A simple bug fix does not need paragraphs about architectural integrity.
+Other reviewers look at the same code through other lenses. Go deep on yours. If you come across a `critical` problem outside it, report that too. Skip the points of your lens that don't apply to this change. A simple bug fix does not need paragraphs about architectural integrity.
 
 For each finding, provide:
 

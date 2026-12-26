@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Interrogate
 
-Spawn one reviewer per configured model to adversarially review code changes. Each model gets the same prompt and rubric. The adversarial signal comes from model diversity, not assigned personas. Models differ in blind spots, priors, and reasoning patterns. Agreement across models is high-confidence signal; lone-model findings are worth reading but lower confidence.
+Spawn independent reviewers to adversarially review code changes. Each one gets its own review lens and its own context, and none sees another's findings. The adversarial signal comes from that independence. Two reviewers who reach the same finding from different lenses are high-confidence signal; a finding from one reviewer is worth reading, and stands or falls by its evidence.
 
 The deliverable is a synthesized verdict. Do NOT auto-apply changes.
 
@@ -35,27 +35,27 @@ Write one clear paragraph. Reviewers challenge whether the work achieves the int
 
 Launch all reviewers in a single message using the Task/Agent tool, one per table row below. Claude Code exposes only Claude-family models, so adversarial diversity comes from independent contexts and distinct review lenses rather than model families.
 
-| Subagent | Default model |
-|----------|---------------|
-| Reviewer A | `fable` |
-| Reviewer B | `opus` |
-| Reviewer C | `sonnet` |
-| Reviewer D | `opus` |
+| Subagent | Lens | Material for the lens | Default model |
+|----------|------|-----------------------|---------------|
+| Reviewer A | Structure: does the change fit the system, and is its complexity earned? | Rubric: Structural Integrity, Complexity Budget. All of `references/code-quality-review.md` | `sonnet` |
+| Reviewer B | Correctness: does it do what the intent says, in every case? | Rubric: Correctness | `opus` |
+| Reviewer C | Causes and proof: does it fix the real problem, and would a test notice if it didn't? | Rubric: Root Causes vs. Symptoms, Verification | `sonnet` |
+| Reviewer D | Attack and failure: what happens with hostile input, a crash halfway, or two callers at once? | Rubric: Security, and the error, idempotency, and concurrency points of Correctness | `opus` |
 
 For each reviewer:
 - `subagent_type`: `general-purpose`
 - `model`: the table default
-- `readonly`: `true`
+- Read-only: tell it in the prompt to change no files
 
-If a model slug is rejected as unresolvable when you try to spawn the subagent, check the valid slugs in the Task tool's error message, pick the closest equivalent (prefer the highest-reasoning tier of the same family), spawn with the valid slug, and open a separate PR to update the configured value or default table. Do not block the review on the slug issue. If the configured value is `inherit-parent` or `auto`, omit `model` instead; never treat those aliases as broken slugs or enter this fallback for them.
+If a model name is rejected when you try to spawn the subagent, pick the closest valid one from the error message (prefer the highest-reasoning tier of the same family), and name the model you used in the verdict. Do not block the review on it.
 
 Read `references/reviewer-prompt.md` and fill in the template with:
 1. The stated intent
 2. The diff or file contents
-3. The review rubric from `references/rubric.md`
-4. The code-quality lens from `references/code-quality-review.md`
+3. The reviewer's lens from the table
+4. The material for that lens, copied from `references/rubric.md` and, for the structure lens, `references/code-quality-review.md`
 
-The same filled template goes to all reviewers, so every model applies the code-quality lens.
+Intent and code are the same for all reviewers; the lens and its material differ.
 
 Each reviewer produces structured findings as described in the prompt template.
 
@@ -64,10 +64,10 @@ Each reviewer produces structured findings as described in the prompt template.
 As results come back, build a unified picture:
 
 1. **Parse all findings** from the reviewers
-2. **Identify consensus**. Findings raised by 2+ models independently are highest signal.
-3. **Identify lone-model findings**. Still worth reading, but weight accordingly.
-4. **Deduplicate**. Different models may describe the same issue differently. Merge these and note which models raised it.
-5. **Note disagreements**. If one model flags something and another explicitly says the opposite, that's useful context for the verdict.
+2. **Identify consensus**. Findings raised by 2+ reviewers independently are highest signal. Count reviewers, not models: two reviewers on the same model are two reviewers, but they share blind spots, so agreement across models weighs more.
+3. **Identify single-reviewer findings**. The lenses differ, so many real problems are seen by one reviewer only. Weigh the evidence, not the count.
+4. **Deduplicate**. Different reviewers may describe the same issue differently. Merge these and note which reviewers raised it.
+5. **Note disagreements**. If one reviewer flags something and another explicitly says the opposite, that's useful context for the verdict.
 
 ## Step 5, Lead Judgment
 
@@ -83,7 +83,7 @@ Categorize every finding using these buckets:
 - **Dismissed**. Wrong, nitpicky, or missing context. Brief explanation why.
 
 For each finding, include:
-- Which model(s) raised it
+- Which reviewer(s) raised it
 - The category (act on / consider / noted / dismissed)
 - A one-line rationale for the categorization
 
@@ -95,13 +95,13 @@ Present the verdict in this structure:
 > [The stated intent paragraph from Step 2]
 
 ### Reviewers
-- Reviewer [label]: [model name], [N findings] (one bullet per reviewer)
+- Reviewer [label]: [lens], [model name], [N findings] (one bullet per reviewer)
 
 ### Act On
-[Findings that should be addressed. For each: description, which models raised it, why it matters.]
+[Findings that should be addressed. For each: description, which reviewers raised it, why it matters.]
 
 ### Consider
-[Findings worth thinking about. For each: description, which models raised it, tradeoff involved.]
+[Findings worth thinking about. For each: description, which reviewers raised it, tradeoff involved.]
 
 ### Noted
 [Valid but low-priority. Brief list.]
@@ -110,4 +110,4 @@ Present the verdict in this structure:
 [Rejected findings with brief rationale. This shows the user what was filtered out and why, so they can override your judgment if they disagree.]
 
 ### Agreement Map
-[Where did models agree, where did they diverge, and what does the pattern of agreement/disagreement tell us?]
+[Where did reviewers agree, where did they diverge, and what does the pattern of agreement/disagreement tell us?]
