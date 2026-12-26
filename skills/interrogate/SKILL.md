@@ -45,7 +45,7 @@ Launch all reviewers in a single message using the Task/Agent tool, one per tabl
 For each reviewer:
 - `subagent_type`: `general-purpose`
 - `model`: the table default
-- `readonly`: `true`
+- Read-only: tell it in the prompt to change no files
 
 If a model slug is rejected as unresolvable when you try to spawn the subagent, check the valid slugs in the Task tool's error message, pick the closest equivalent (prefer the highest-reasoning tier of the same family), spawn with the valid slug, and open a separate PR to update the configured value or default table. Do not block the review on the slug issue. If the configured value is `inherit-parent` or `auto`, omit `model` instead; never treat those aliases as broken slugs or enter this fallback for them.
 
