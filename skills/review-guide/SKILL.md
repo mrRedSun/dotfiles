@@ -5,6 +5,8 @@ description: Publish a redrop review guide for a pull or merge request and give 
 
 # review-guide
 
+This is for production mode. In fast iteration (`work-mode` skill), skip the guide.
+
 A **review guide** is redrop's review page for one PR or MR: a short tour of the exact diff in a few stops, with questions the developer answers on the page. The link is for the developer alone. `redrop review` builds and publishes it, checks it against the diff, and returns the developer's answers. `redrop guide` (section "Review guides") and `redrop review <command> --help` are the source of truth for its flags.
 
 The agent that talks to the developer publishes the guide. As a delegated agent, stop here: report the PR's URL and head commit to your parent, with the facts the guide needs (what was verified and what wasn't, known gaps, open decisions).

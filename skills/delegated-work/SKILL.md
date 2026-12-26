@@ -13,6 +13,8 @@ The `t3_*` tools, `delegate_task` and `schedule_task` below are for delegates th
 
 ## 1. Brief
 
+Name the mode from the `work-mode` skill in the brief, with the checks it asks for: a child cannot see which one you are in.
+
 Write the brief so the child never needs to ask. Grant every permission the work needs (dependencies at exact versions, pushes, PRs), say which decisions are the child's own, state the expected duration, and tell it to commit in small steps and to end with a report that names any blocker and the exact question.
 
 ## 2. Prove it is live

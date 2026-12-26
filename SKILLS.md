@@ -30,6 +30,7 @@ These are the reusable, project-independent skills included in this repository.
 | `technical-writing` | Write and review concise, structured technical documentation. |
 | `why` | Investigate the historical reason for code or design decisions using available evidence. |
 | `wizard` | Generate an interactive script that walks a person through steps only they can do, such as dashboards and secrets. |
+| `work-mode` | Choose between fast iteration and production mode, and move work from one to the other. |
 | `writing-for-agents` | Write skills and other agent-facing instructions, including `AGENTS.md`. |
 
 ## Using the Skills
