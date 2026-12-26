@@ -5,6 +5,8 @@ description: Protective coding rules - strict lints as errors, discriminated uni
 
 # Protective coding
 
+These rules hold in both modes of the `work-mode` skill. Fast iteration only shortens the tests and the check command, as described there.
+
 Make the wrong program fail to compile, then fail to lint, then fail a test, and only then fail at runtime. Put each rule at the **earliest** of those gates that can hold it. A rule that lives only in prose or in someone's memory is a gap to close.
 
 Read the section for your language in [`LANGUAGES.md`](LANGUAGES.md) before the first edit: it names the settings, lints, and idioms that carry these rules.

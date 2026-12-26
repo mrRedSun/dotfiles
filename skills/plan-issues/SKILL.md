@@ -5,6 +5,8 @@ description: Grill a feature into shared understanding, then plan it as GitHub i
 
 # Plan issues
 
+In fast iteration (`work-mode` skill), write one short issue per round and start; the grilling, the ticket list and its approval apply in production mode, and to features the user has not asked for.
+
 The issues are the plan. An issue is **cold** when someone who has only the repository and that issue can finish the work: no chat, no memory of this session, no question to ask first. Every issue you write is cold, and stays cold while the work moves.
 
 Sort the request first:
