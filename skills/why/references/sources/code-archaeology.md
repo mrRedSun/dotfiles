@@ -46,7 +46,10 @@ git log -1 --format=%B <hash>
 # Full PR context: body, review comments, linked issues
 gh pr view <number> --json title,body,author,createdAt,mergedAt,labels,closingIssuesReferences,comments,reviews,files
 
-# The --json reviews and comments fields are where the real signal is
+# Inline review comments on the diff, which `gh pr view` leaves out
+gh api --paginate 'repos/{owner}/{repo}/pulls/<number>/comments' --jq '.[] | {user: .user.login, created_at, path, line, body}'
+
+# The reviews and both kinds of comments are where the real signal is
 ```
 
 Look for out-of-band docs:

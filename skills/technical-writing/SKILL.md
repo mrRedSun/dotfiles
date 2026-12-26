@@ -102,7 +102,7 @@ Source: Kohl, The Global English Style Guide (SAS Press). Guideline text fetched
 - Cut AI vocabulary, filler, hedging, and decorative formatting.
 - PR descriptions and commit messages are writing too. Every layer except Diátaxis applies to them.
 - Product UI strings are not documentation. Use your product's copy guidelines for those.
-- Indent code snippets with tabs. Write real paths and real symbols. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
+- Format code snippets the way the project's formatter does. Write real paths and real symbols. Make every count or tree claim true at the commit that lands it, and include the command that regenerates it.
 
 ## Worked example
 

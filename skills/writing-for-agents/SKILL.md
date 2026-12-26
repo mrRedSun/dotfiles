@@ -11,6 +11,8 @@ When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-M
 
 Keep skills in the vendor-neutral home — `.agents/skills/<name>/SKILL.md` at the repo root — so every agent runtime reads one copy. Vendor-specific directories (`.claude/skills/`, `.cursor/skills/`, …) fragment the source of truth and fork maintenance; when a runtime only reads its own directory, point it at the generic path (symlink or config) instead of duplicating the skill.
 
+A repository whose job is to hold skills for the whole machine, such as a dotfiles repository, may keep them in `skills/<name>/` and let its installer link them into each runtime's directory. That is still one copy: follow the layout you find there.
+
 ## Context pointers
 
 A **context pointer** is a reference held in the agent's context that names some out-of-context material and encodes the condition for reaching it. A skill's description is one; a line in `AGENTS.md` naming a doc is the same object. The pointer's _wording_, not its target, decides when the agent reaches the material — and how reliably. A must-have target behind a weakly worded pointer is a variance bug: sharpen the wording first, and inline the material only if sharpening fails.

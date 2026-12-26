@@ -7,6 +7,10 @@ description: Keep delegated agents from stalling unnoticed. Use before launching
 
 You own every delegate until it reports a result or you cancel it. A launch call that succeeds only means the request was queued. A delegate is **live** when its own thread shows a start time and at least one item the agent produced: reasoning, a message, or a command. Your prompt and "workspace ready" do not count.
 
+The start-up check (step 2) and the one late check (step 3) are the user's standing request. Do both even where the harness advises against polling or scheduling: that advice is about checks nobody asked for.
+
+The `t3_*` tools, `delegate_task` and `schedule_task` below are for delegates that T3 runs. For any other delegate, make the same checks with what its harness offers.
+
 ## 1. Brief
 
 Write the brief so the child never needs to ask. Grant every permission the work needs (dependencies at exact versions, pushes, PRs), say which decisions are the child's own, state the expected duration, and tell it to commit in small steps and to end with a report that names any blocker and the exact question.
@@ -37,7 +41,8 @@ Find the cause in the same turn:
 
 | What you see | Cause | Do |
 | --- | --- | --- |
-| A pending question or approval | The child is waiting for an answer | Answer within your authority, pass the rest to the user |
+| A pending question | The child is waiting for an answer | Answer within your authority, pass the rest to the user |
+| A pending approval | The child is waiting for permission | Pass it to the user, with the exact action. It is theirs to give |
 | Failed on a rate or usage limit | Quota | Read the live quota at its source. If another allowed account or model has room, resume there. Otherwise move the late check to the reset time |
 | `starting` or `queued`, no start time, no agent process | The orchestrator is holding the run | See below |
 | Started, then silent | A hung command or a dead process | Read the last item, check the process, then resume or replace |
