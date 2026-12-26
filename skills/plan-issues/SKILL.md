@@ -111,4 +111,12 @@ The issues hold the status: what is running, what is next, what failed. Keep no 
 - **Change:** when scope or a decision changes, edit the body, and say in a comment what changed and why.
 - **Discover:** work outside the scope becomes a new issue with its edges.
 - **Stop:** whenever work pauses before the merge, comment with the branch and last commit, which criteria are met, what is left, what failed, and the next step.
-- **Finish:** the pull request says `Closes #14`. After the merge, check every criterion, see that the issue closed, and look at what it unblocked. Close the parent when its own outcome holds, then suggest that the user runs `/retro` in this thread, so that repeated mistakes become checks or written rules.
+- **Finish:** the pull request says `Closes #14`, and carries its changelog line where step 9 asks for one. After the merge, check every criterion, see that the issue closed, and look at what it unblocked. Close the parent when its own outcome holds, then suggest that the user runs `/retro` in this thread, so that repeated mistakes become checks or written rules.
+
+## 9. Release
+
+For projects that make releases. A project's own rules win over these.
+
+- **While building:** a pull request with something a user can notice adds one sentence under `## Next` in `CHANGELOG.md`, about what they notice, in their words and without names of files, libraries or pull requests. Every other pull request leaves the file as it is.
+- **At the release:** choose the number by the project's rule and turn `## Next` into that version with its date, above the older ones. Bring it to about five lines by joining what belongs together.
+- **No changelog yet:** the next release starts one, at its own version. Older versions are filled in when the owner asks.
