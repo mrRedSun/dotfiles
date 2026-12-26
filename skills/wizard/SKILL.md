@@ -7,7 +7,7 @@ description: Generate an interactive bash wizard that walks a human through step
 
 A **wizard** is a bash script that walks a human, step by step, through a manual procedure that's tedious to do by hand and tedious to re-explain to an AI every time. It opens each URL, says exactly what to click and copy, captures the values, writes them where they belong (`.env`, GitHub secrets), confirms at every stage, and shows how many stages are left. It might configure third-party services, run a one-off migration, or move the project from one state to another.
 
-The delightful UX is already solved by [template.sh](template.sh): stage-by-stage progress, confirmation gates, cross-platform URL opening (including WSL), hidden secret entry, idempotent `.env` upserts, `gh secret`/`gh variable` writes, and a closing summary. **Your job is only to scope the procedure and author its stages.** The library above the `STAGES` marker is identical in every wizard; that consistency is the point: never hand-edit it.
+The delightful UX is already solved by [template.sh](template.sh): stage-by-stage progress, confirmation gates, cross-platform URL opening (including WSL), hidden secret entry, rejection of multi-line pastes, idempotent `.env` upserts, `gh secret`/`gh variable` writes, and a closing summary. **Your job is only to scope the procedure and author its stages.** The library above the `STAGES` marker is identical in every wizard; that consistency is the point: never hand-edit it.
 
 A wizard is ephemeral by default: built for one run, saved to a scratch or `scripts/` path, deleted when the job's done. Commit it only when the user wants a repeatable setup path that should live in the repo.
 
@@ -22,7 +22,7 @@ Work out every manual step the human must take and every value that gets capture
 
 Then show the user the ordered list of stages and the values each produces, and confirm: they may add, drop, or reorder.
 
-**Done when:** every stage is named in order, and for each captured value you know (a) where the human gets it, (b) where it's written (`.env`, a GitHub secret, both, or nowhere; some stages are pure actions), and (c) whether it's secret (hidden entry) or public.
+**Done when:** every stage is named in order, and for each captured value you know (a) where the human gets it, (b) where it's written (`.env`, a GitHub secret, both, or nowhere; some stages are pure actions), and (c) whether it's public, a one-line secret (hidden entry), or a secret that needs a file: anything with several lines, such as a private key or JSON credentials, or with more than about 1000 characters.
 
 ### 2. Map each stage's journey
 
@@ -32,9 +32,21 @@ For each stage, write the precise path a human follows: which URL to open, what 
 
 ### 3. Author the wizard
 
-Copy `template.sh` to the target path. Replace the example stage with one `stage` per step, in dependency order. Use the library helpers: `stage`, `say`/`step`, `open_url`, `ask`/`ask_secret`, `write_env`, `set_secret`/`set_var`, `pause`/`confirm`. Set `TOTAL_STAGES` to the number of stages you wrote.
+Copy `template.sh` to the target path. Replace the example stage with one `stage` per step, in dependency order. Use the library helpers: `stage`, `say`/`step`, `open_url`, `ask`/`ask_secret`/`ask_secret_file`, `write_env`, `set_secret`/`set_var`, `pause`/`confirm`. Set `TOTAL_STAGES` to the number of stages you wrote.
 
-Hold the bar the template sets: open the URL before asking for its value, use `ask_secret` for anything secret, `write_env` every persisted value, `set_secret` only the values CI actually needs, and `confirm` before any irreversible action. Each `stage` clears the screen so only the current step is visible: keep a stage to one focused task so nothing the human needs scrolls away. Don't touch the library above the marker.
+Hold the bar the template sets: open the URL before asking for its value, use `ask_secret` for a one-line secret, `write_env` every persisted value, `set_secret` only the values CI actually needs, and `confirm` before any irreversible action (only the full word `yes` passes). `ask` and `ask_secret` insist on a value, so put a `confirm` in front of an optional one. Each `stage` clears the screen so only the current step is visible: keep a stage to one focused task so nothing the human needs scrolls away. Don't touch the library above the marker.
+
+A secret that needs a file goes through `ask_secret_file`, which asks for the file's path. Write the path to `.env` and pass the contents to `set_secret`:
+
+```bash
+ask_secret_file DEPLOY_KEY_FILE "Path of the downloaded key:"
+write_env DEPLOY_KEY_FILE "$DEPLOY_KEY_FILE"
+set_secret DEPLOY_KEY "$(cat "$DEPLOY_KEY_FILE")"
+```
+
+If the code reads the key itself from `.env`, change it to read the file at that path: `write_env` refuses a value with several lines.
+
+Check that git ignores the env file, and any key file that stays inside the repo: `git check-ignore -q .env` succeeds only when the file is ignored and not tracked. If it fails, fix that before you hand the wizard over: add the file to `.gitignore`, and tell the user when it is already tracked.
 
 ### 4. Verify and hand off
 

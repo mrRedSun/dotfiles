@@ -21,3 +21,18 @@ jobs:
 
       - name: Lint
         run: ./tests/lint.sh
+
+  wizard-template:
+    name: wizard template
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test with the current bash
+        run: ./tests/wizard-template-test.py
+
+      - name: Test with the bash that macOS ships
+        run: |
+          docker pull -q bash:3.2
+          ./tests/wizard-template-test.py bash:3.2
