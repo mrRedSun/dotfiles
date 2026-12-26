@@ -48,26 +48,26 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 ## Rules
 
 - One row is one decision or checkpoint. If it doesn't fit on one line, the decision isn't crisp yet.
-- Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history.
+- Append-only. A wrong call gets a new row that supersedes it. Never edit or delete history; the audit below follows the same rule.
 - Prefer evidence produced by committed scripts over hand-made one-offs, so a reviewer can re-run it.
 
 ## Audit the log against the transcript
 
-At the end of the run, before handing back, check the log told the truth. Read this run's transcript under `~/.claude/projects/<workspace-slug>/` (the slug is the workspace path with slashes turned into dashes). Don't glob across `~/.claude/projects/*/`; that reads unrelated private chats. Walk the log against what actually happened:
+At the end of the run, before handing back, check the log told the truth. In Claude Code, read this run's transcript under `~/.claude/projects/<workspace-slug>/` (the slug is the workspace path with slashes turned into dashes). Don't glob across `~/.claude/projects/*/`; that reads unrelated private chats. In another harness, use the session log or export it offers. If there is none, audit against the commits, the command output, and the artifacts, and say in your reply that no transcript was available. Walk the log against what actually happened:
 
-- Every row maps to a real action. Cut invented or aspirational entries.
+- Every row maps to a real action. An invented or aspirational entry gets a new row that says it did not happen.
 - Each row's evidence resolves and shows what the row claims.
 - A fork, pivot, or abandoned approach that shaped the work but isn't logged is a gap. Add it.
-- Drop padding. If nobody would audit a row, it doesn't earn its place.
+- Leave padding where it is, and stop adding it. If nobody would audit a row, the next one like it doesn't earn its place.
 
-Fix the log, not the story. If the work diverged from what a row claims, the row is wrong.
+Fix the log, not the story. If the work diverged from what a row claims, the row is wrong: append a row that names the `ts` of the wrong one and says what is true.
 
 ## Cross-model review of the trail
 
-Before handing back, you must spawn a subagent on a different model family from the one that did the work. Self-review is not a substitute; the point is fresh eyes you cannot bring yourself. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
+Before handing back, you must spawn a subagent on a different model from the one that did the work, and from a different model family where the harness offers one. Self-review is not a substitute; the point is fresh eyes you cannot bring yourself. The subagent reads the audit trail and the run's transcript (or what you audited against instead), then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky.
 
 - Decisions logged with weak or absent evidence.
-- Verification steps skipped or claimed without proof in the transcript.
+- Verification steps skipped or claimed without proof.
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would otherwise miss on a casual skim.
 
