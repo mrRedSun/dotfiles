@@ -8,7 +8,7 @@ These are the reusable, project-independent skills included in this repository.
 | `arena` | Generate parallel solutions, select a base, and merge the strongest parts. |
 | `blast-radius` | Find what a change could break outside the diff and verify its key safety assumption. |
 | `bro` | Re-pitch the previous response with enough context and plain language. |
-| `code-review` | Review a diff against documented coding standards and the originating spec with parallel sub-agents. |
+| `code-review` | Review committed and uncommitted changes for bugs, against the originating spec, and against documented coding standards, with parallel sub-agents. |
 | `delegated-work` | Prove that delegated agents started, watch them, and clear stalls and rate-limit holds. |
 | `diagnosing-bugs` | Reproduce, narrow, instrument, fix, and verify difficult bugs. |
 | `domain-modeling` | Challenge terminology, keep `GLOSSARY.md` current, and record hard-to-reverse decisions as ADRs. |
