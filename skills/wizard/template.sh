@@ -13,8 +13,10 @@ set -euo pipefail
 # ──────────────────────────────────────────────────────────────────────────
 
 if [[ -t 1 ]] && command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 8 ]]; then
-  BOLD=$(tput bold); DIM=$(tput dim); RESET=$(tput sgr0)
-  BLUE=$(tput setaf 4); GREEN=$(tput setaf 2); YELLOW=$(tput setaf 3)
+  # A terminal may lack one of these, which must not end the script.
+  _style() { tput "$@" 2>/dev/null || true; }
+  BOLD=$(_style bold); DIM=$(_style dim); RESET=$(_style sgr0)
+  BLUE=$(_style setaf 4); GREEN=$(_style setaf 2); YELLOW=$(_style setaf 3)
 else
   BOLD=""; DIM=""; RESET=""; BLUE=""; GREEN=""; YELLOW=""
 fi
@@ -28,11 +30,23 @@ WRITTEN_ENV=()    # KEYs written to ENV_FILE this run
 WRITTEN_SECRET=() # secret NAMEs set this run
 SKIPPED=()        # things we couldn't do (e.g. gh missing)
 
+_LINE=""      # what the last prompt read
+_TTY_STATE="" # terminal settings to put back, while a prompt has changed them
+_ENV_TMP=""   # unfinished copy of ENV_FILE, while write_env is working
+
+# _cleanup runs on every exit, including Ctrl-C at a hidden prompt.
+_cleanup() {
+  [[ -z "$_TTY_STATE" ]] || stty "$_TTY_STATE" || true
+  [[ -z "$_ENV_TMP" ]] || rm -f "$_ENV_TMP"
+}
+trap _cleanup EXIT
+
 # _clear wipes the terminal so only the current step is on screen. No-op when
-# output isn't a terminal, so piped logs stay readable.
+# output isn't a terminal, so piped logs stay readable, or when the terminal
+# can't be cleared.
 _clear() {
-  [[ -t 1 ]] || return 0
-  if command -v tput >/dev/null 2>&1; then tput clear; else printf '\033[2J\033[3J\033[H'; fi
+  [[ -t 1 && "${TERM:-dumb}" != dumb ]] || return 0
+  if command -v tput >/dev/null 2>&1; then tput clear 2>/dev/null || true; else printf '\033[2J\033[3J\033[H'; fi
 }
 
 # banner "Title" shows the opening frame: what this wizard does.
@@ -64,28 +78,83 @@ warn() { printf '  %s⚠ %s%s\n' "$YELLOW" "$1" "$RESET"; }
 
 # open_url URL opens it in the human's browser, cross-platform incl. WSL.
 open_url() {
-  local url="$1"
+  local url="$1" opener
   printf '  %s↗ opening%s %s\n' "$GREEN" "$RESET" "$url"
-  { if   command -v wslview     >/dev/null 2>&1; then wslview "$url"
-    elif command -v explorer.exe >/dev/null 2>&1; then explorer.exe "$url"
-    elif command -v xdg-open    >/dev/null 2>&1; then xdg-open "$url"
-    elif command -v open        >/dev/null 2>&1; then open "$url"
-    else warn "couldn't open a browser; visit it manually: $url"; fi
-  } >/dev/null 2>&1 || warn "couldn't open a browser, so visit it manually: $url"
+  for opener in wslview explorer.exe xdg-open open; do
+    command -v "$opener" >/dev/null 2>&1 || continue
+    "$opener" "$url" </dev/null >/dev/null 2>&1 && return
+    break
+  done
+  warn "couldn't open a browser, so visit it manually: $url"
+}
+
+# _drain TENTHS discards the input that is waiting in the terminal, until
+# nothing has arrived for TENTHS of a second. Succeeds if there was more than
+# blank space. It switches the terminal to read without waiting for a newline,
+# so that it also gets an unfinished last line; the caller restores the
+# settings. (bash 3.2 on macOS has no fractional `read -t`.)
+_drain() {
+  local chunk found=1
+  stty -icanon -echo min 0 time "$1"
+  while :; do
+    # The x keeps $(...) from dropping newlines at the end.
+    chunk=$(dd bs=1024 count=1 2>/dev/null; printf x)
+    chunk="${chunk%x}"
+    [[ -n "$chunk" ]] || return "$found"
+    if [[ "$chunk" == *[![:space:]]* ]]; then found=0; fi
+  done
+}
+
+# _read_line visible|hidden "Prompt" shows the prompt and reads one line into
+# _LINE. Returns 1 when the input has ended, and 2 when more than one line came
+# in at once, such as a pasted key: then nothing of it is kept, and nothing is
+# left for a later prompt.
+_read_line() {
+  local echo_mode="$1" prompt="$2" prompt_state result=0
+  _LINE=""
+  if [[ ! -t 0 ]]; then
+    printf '%s' "$prompt"
+    read -r _LINE || [[ -n "$_LINE" ]] || result=1
+    return "$result"
+  fi
+
+  _TTY_STATE=$(stty -g)
+  prompt_state="$_TTY_STATE"
+  if [[ "$echo_mode" == hidden ]]; then
+    stty -echo
+    prompt_state=$(stty -g)
+  fi
+  _drain 0 || true
+  stty "$prompt_state"
+  printf '%s' "$prompt"
+  read -r _LINE || [[ -n "$_LINE" ]] || result=1
+  if [[ "$echo_mode" == hidden ]]; then printf '\n'; fi
+  # Echo stays off until the rest of a paste has been discarded.
+  if _drain 3; then
+    _LINE=""
+    result=2
+  fi
+  stty "$_TTY_STATE"
+  _TTY_STATE=""
+  return "$result"
 }
 
 # pause "msg" waits for the human to confirm they've done the manual part.
 pause() {
-  printf '  %s%s%s ' "$DIM" "${1:-Press Enter to continue}" "$RESET"
-  read -r _ || true
+  _read_line visible "  $DIM${1:-Press Enter to continue}$RESET " || true
 }
 
-# confirm "question" is a y/N gate; returns success on yes.
+# confirm "question" is a gate that only the full word "yes" passes; returns
+# success on yes.
 confirm() {
-  local reply=""
-  printf '  %s? %s [y/N] ' "$YELLOW" "$1"
-  read -r reply || true
-  [[ "$reply" =~ ^[Yy] ]]
+  local result
+  while :; do
+    result=0
+    _read_line visible "  $YELLOW? $1$RESET [type yes to confirm] " || result=$?
+    [[ "$result" -eq 2 ]] || break
+    warn "That was more than one line, so it does not count as an answer."
+  done
+  [[ "$_LINE" == [Yy][Ee][Ss] ]]
 }
 
 # _existing KEY: current value of KEY in ENV_FILE, if any.
@@ -95,45 +164,112 @@ _existing() {
   printf '%s' "${line#*=}"
 }
 
-# ask KEY "Prompt" reads a value into $KEY. Offers the existing .env value as
-# a default on re-runs (Enter keeps it). Visible input (non-secret).
-ask() {
-  local key="$1" prompt="$2" current input
+# _ask visible|hidden KEY "Prompt" "Hint" reads a value into $KEY, and asks
+# again until it has one line that is not empty. Shows the hint after a
+# multi-line paste. Messages never repeat the input, because it may be a secret.
+_ask() {
+  local echo_mode="$1" key="$2" prompt="$3" hint="$4" current keep="" result
   current=$(_existing "$key" || true)
-  if [[ -n "$current" ]]; then
-    printf '  %s%s%s %s[Enter keeps current]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$RESET"
-  else
-    printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
-  fi
-  read -r input || true
-  [[ -z "$input" && -n "$current" ]] && input="$current"
-  printf -v "$key" '%s' "$input"
+  [[ -z "$current" ]] || keep="[Enter keeps current] "
+  while :; do
+    result=0
+    _read_line "$echo_mode" "  $BOLD$prompt$RESET $DIM$keep$RESET" || result=$?
+    if [[ "$result" -eq 2 ]]; then
+      warn "That was more than one line, so none of it was used."
+      note "$hint"
+      continue
+    fi
+    [[ -n "$_LINE" ]] || _LINE="$current"
+    [[ -z "$_LINE" ]] || break
+    if [[ "$result" -eq 1 ]]; then
+      warn "The input ended before there was a value for $key." >&2
+      exit 1
+    fi
+    warn "This needs a value. Stop with Ctrl-C if you don't have it yet."
+  done
+  printf -v "$key" '%s' "$_LINE"
+  _LINE=""
 }
 
-# ask_secret KEY "Prompt" is like ask, but input is hidden.
-ask_secret() {
-  local key="$1" prompt="$2" current input
-  current=$(_existing "$key" || true)
-  if [[ -n "$current" ]]; then
-    printf '  %s%s%s %s[Enter keeps current]%s ' "$BOLD" "$prompt" "$RESET" "$DIM" "$RESET"
-  else
-    printf '  %s%s%s ' "$BOLD" "$prompt" "$RESET"
-  fi
-  read -rs input || true
-  printf '\n'
-  [[ -z "$input" && -n "$current" ]] && input="$current"
-  printf -v "$key" '%s' "$input"
+_FILE_HINT="Paste a single line. A key or a JSON file with several lines has to come from a file: stop with Ctrl-C and use ask_secret_file for this step."
+
+# ask KEY "Prompt" reads a value into $KEY. Offers the existing .env value as
+# a default on re-runs (Enter keeps it). Visible input (non-secret). It always
+# returns a value: put a confirm in front of an optional one.
+ask() { _ask visible "$1" "$2" "$_FILE_HINT"; }
+
+# ask_secret KEY "Prompt" is like ask, but input is hidden. A terminal passes on
+# one line of about 1000 characters at most (macOS), so longer secrets need
+# ask_secret_file too.
+ask_secret() { _ask hidden "$1" "$2" "$_FILE_HINT"; }
+
+# ask_secret_file KEY "Prompt" asks for the path of a file that holds a secret
+# with several lines (private key, JSON credentials) and puts the absolute path
+# into $KEY. Persist the path and send the contents:
+#   ask_secret_file DEPLOY_KEY_FILE "Path of the downloaded key:"
+#   write_env DEPLOY_KEY_FILE "$DEPLOY_KEY_FILE"
+#   set_secret DEPLOY_KEY "$(cat "$DEPLOY_KEY_FILE")"
+ask_secret_file() {
+  local key="$1" path
+  while :; do
+    _ask visible "$key" "$2" "Enter the path of the file, not what is in it."
+    path="${!key}"
+    # Dragging a file into the terminal quotes the path or escapes its spaces.
+    case "$path" in
+      \'*\' | \"*\") path="${path:1:${#path}-2}" ;;
+      *) path="${path//\\/}" ;;
+    esac
+    case "$path" in
+      /*) ;;
+      \~/*) path="$HOME/${path:2}" ;;
+      *) path="$PWD/$path" ;;
+    esac
+    [[ -f "$path" && -r "$path" && -s "$path" ]] && break
+    warn "There is no readable file with contents at that path."
+  done
+  printf -v "$key" '%s' "$path"
+}
+
+# _env_target prints the file to write: ENV_FILE, or what it links to.
+_env_target() {
+  local path="$ENV_FILE" link hops=0
+  while [[ -L "$path" ]]; do
+    hops=$((hops + 1))
+    [[ "$hops" -le 40 ]] || return 1
+    link=$(readlink "$path")
+    case "$link" in
+      /*) path="$link" ;;
+      *) path="$(dirname "$path")/$link" ;;
+    esac
+  done
+  printf '%s' "$path"
 }
 
 # write_env KEY VALUE upserts KEY=VALUE into ENV_FILE (creates it; replaces
-# any existing line). Idempotent.
+# any existing line). Idempotent. Keeps a symlink and the file's permissions; a
+# new file is readable by its owner only. One line per value: see
+# ask_secret_file for the rest.
 write_env() {
-  local key="$1" value="$2" tmp
-  touch "$ENV_FILE"
-  tmp=$(mktemp)
-  grep -vE "^${key}=" "$ENV_FILE" > "$tmp" || true
-  printf '%s=%s\n' "$key" "$value" >> "$tmp"
-  mv "$tmp" "$ENV_FILE"
+  local key="$1" value="$2" target
+  if [[ "$value" == *$'\n'* ]]; then
+    warn "$key has more than one line, which $ENV_FILE cannot hold. Nothing was written; use ask_secret_file and write the path." >&2
+    return 1
+  fi
+  if ! target=$(_env_target); then
+    warn "$ENV_FILE is a symlink that leads back to itself. Nothing was written." >&2
+    return 1
+  fi
+  # The copy starts out private, and takes the permissions of the original
+  # before anything is written to it.
+  _ENV_TMP=$(mktemp "$target.XXXXXX") || return 1
+  if [[ -e "$target" ]]; then
+    cp -p "$target" "$_ENV_TMP" || return 1
+    # grep returns 1 when no line is left, which is fine. More is a failure.
+    grep -vE "^${key}=" "$target" > "$_ENV_TMP" || [[ $? -eq 1 ]] || return 1
+  fi
+  printf '%s=%s\n' "$key" "$value" >> "$_ENV_TMP" || return 1
+  mv -f "$_ENV_TMP" "$target" || return 1
+  _ENV_TMP=""
   WRITTEN_ENV+=("$key")
   printf '  %s✓ wrote%s %s → %s\n' "$GREEN" "$RESET" "$key" "$ENV_FILE"
 }
