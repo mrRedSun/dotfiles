@@ -3,6 +3,8 @@ name: code-review
 description: "Review the changes since a fixed point (commit, branch, tag, or merge-base), committed or not, along three axes: Correctness (does the code work: bugs, edge cases, data loss, security, regressions?), Spec (does it match what the originating issue/spec asked for?), and Standards (does it follow this repo's documented coding standards?). Runs the reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
+In fast iteration (`work-mode` skill), review only that skill's hard floor; review the whole diff when the work moves to production.
+
 Three-axis review of everything that changed since a fixed point the user supplies, including work that is not committed yet:
 
 - **Correctness**: does the code work, in every case it can meet?
