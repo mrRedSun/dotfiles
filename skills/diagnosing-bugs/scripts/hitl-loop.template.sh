@@ -1,21 +1,26 @@
 #!/usr/bin/env bash
 # Human-in-the-loop reproduction loop.
-# Copy this file, edit the steps below, and run it.
-# The agent runs the script; the user follows prompts in their terminal.
+# The agent copies this file and edits the steps below. The user runs the copy
+# in their own terminal and follows the prompts. The agent then reads the
+# answers from the file.
 #
 # Usage:
-#   bash hitl-loop.template.sh
+#   bash hitl-loop.sh [answers-file]     (default: <this script>.answers)
 #
 # Two helpers:
 #   step "<instruction>"          → show instruction, wait for Enter
-#   capture VAR "<question>"      → show question, read response into VAR
+#   capture KEY "<question>"      → show question, save one line as KEY
 #
-# At the end, captured values are printed as KEY=VALUE for the agent to parse.
+# Each run starts the answers file again, with one KEY=VALUE line per capture.
+# The last line is COMPLETE=yes; without it, the run was stopped early.
 #
-# `capture` prints its value back to the terminal, where the agent reads it — so
-# capture observations, and leave signing in to the user as a `step`.
+# The agent reads every captured value, so capture observations, and leave
+# signing in to the user as a `step`.
 
 set -euo pipefail
+
+ANSWERS_FILE="${1:-$0.answers}"
+: > "$ANSWERS_FILE"
 
 step() {
   printf '\n>>> %s\n' "$1"
@@ -23,24 +28,21 @@ step() {
 }
 
 capture() {
-  local var="$1" question="$2" answer
+  local key="$1" question="$2" answer
   printf '\n>>> %s\n' "$question"
   read -r -p "    > " answer
-  printf -v "$var" '%s' "$answer"
+  printf '%s=%s\n' "$key" "$answer" >> "$ANSWERS_FILE"
 }
 
 # --- edit below ---------------------------------------------------------
 
 step "Open the app at http://localhost:3000 and sign in."
 
-ERRORED=""
 capture ERRORED "Click the 'Export' button. Did it throw an error? (y/n)"
 
-ERROR_MSG=""
-capture ERROR_MSG "Paste the error message (or 'none'):"
+capture ERROR_MSG "Paste the first line of the error message (or 'none'):"
 
 # --- edit above ---------------------------------------------------------
 
-printf '\n--- Captured ---\n'
-printf 'ERRORED=%s\n' "$ERRORED"
-printf 'ERROR_MSG=%s\n' "$ERROR_MSG"
+printf 'COMPLETE=yes\n' >> "$ANSWERS_FILE"
+printf '\nDone. The answers are in %s\n' "$ANSWERS_FILE"
