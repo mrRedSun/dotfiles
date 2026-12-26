@@ -37,7 +37,7 @@ Launch all reviewers in a single message using the Task/Agent tool, one per tabl
 
 | Subagent | Lens | Material for the lens | Default model |
 |----------|------|-----------------------|---------------|
-| Reviewer A | Structure: does the change fit the system, and is its complexity earned? | Rubric: Structural Integrity, Complexity Budget. All of `references/code-quality-review.md` | `fable` |
+| Reviewer A | Structure: does the change fit the system, and is its complexity earned? | Rubric: Structural Integrity, Complexity Budget. All of `references/code-quality-review.md` | `sonnet` |
 | Reviewer B | Correctness: does it do what the intent says, in every case? | Rubric: Correctness | `opus` |
 | Reviewer C | Causes and proof: does it fix the real problem, and would a test notice if it didn't? | Rubric: Root Causes vs. Symptoms, Verification | `sonnet` |
 | Reviewer D | Attack and failure: what happens with hostile input, a crash halfway, or two callers at once? | Rubric: Security, and the error, idempotency, and concurrency points of Correctness | `opus` |

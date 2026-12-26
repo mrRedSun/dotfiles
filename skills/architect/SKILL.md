@@ -30,7 +30,7 @@ Skip Phase A only when the work is genuinely greenfield with no surrounding syst
 
 Read [`../arena/SKILL.md`](../arena/SKILL.md) and follow it with the design-sketch task and the Phase A grounding artifacts. (Only the user can start the arena skill, so the Skill tool does not reach it.) Pass `references/runner-prompt.md` as each runner's prompt. Each candidate produces a design package shaped per `references/rationale-template.md`: the caller's usage written first, then the type sketch, function signatures, module map, and prose rationale derived from it.
 
-Use `fable`, `opus`, and `sonnet` as runners (Claude Code exposes only Claude-family models; diversity comes from independent contexts).
+Use `opus` and `sonnet` as runners (Claude Code exposes only Claude-family models; diversity comes from independent contexts).
 
 Load the **protective-coding** skill before sketching. Its type and boundary rules bind every candidate: states and errors are discriminated unions, the core is pure, and outside data is parsed at the edge.
 
