@@ -108,7 +108,8 @@ class Wizard:
             pass
         os.waitpid(self.pid, 0)
         self.pid = 0
-        assert " echo " in self.output[self.position:], "the terminal was left without echo"
+        # Some versions of stty print each setting on its own line.
+        assert "echo" in self.output[self.position:].split(), "the terminal was left without echo"
         assert not list(self.dir.glob(".env.*")), "a temporary copy of the env file was left behind"
         return self
 
