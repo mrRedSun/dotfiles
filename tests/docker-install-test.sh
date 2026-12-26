@@ -129,7 +129,7 @@ say "🔎 Verifying results..."
   check "AI skills linked for Claude Code" exec_user '[[ -L ~/.claude/skills/why ]]'
   check "AI skills linked for Codex/OpenCode" exec_user '[[ -L ~/.agents/skills/why ]]'
   check "Claude instructions linked" exec_user '[[ -L ~/.claude/AGENTS.md && "$(readlink ~/.claude/AGENTS.md)" == "$HOME/Projects/dotfiles/config/AGENTS.md" ]]'
-  check "Legacy Claude instructions absent" exec_user '[[ ! -e ~/.claude/CLAUDE.md && ! -L ~/.claude/CLAUDE.md ]]'
+  check "Claude instructions imported in every session" exec_user '[[ ! -L ~/.claude/CLAUDE.md && "$(cat ~/.claude/CLAUDE.md)" == "@AGENTS.md" ]]'
   check "Codex instructions linked" exec_user '[[ -L ~/.codex/AGENTS.md && "$(readlink ~/.codex/AGENTS.md)" == "$HOME/Projects/dotfiles/config/AGENTS.md" ]]'
   check "zsh login shell loads .zprofile (ANDROID_HOME)" exec_login '[[ -n "$ANDROID_HOME" ]]'
   check "non-login zsh loads tool paths and Oh My Zsh" exec_user 'env -i HOME="$HOME" USER="$USER" TERM=xterm-256color PATH=/usr/bin:/bin zsh -ic '\''[[ "$ANDROID_HOME" == "$HOME/Android/Sdk" && "$ZSH" == "$HOME/.oh-my-zsh" && ":$PATH:" == *":$HOME/fvm/bin:"* && ":$PATH:" == *":$HOME/.local/bin:"* ]] && whence -w omz'\'''
@@ -153,6 +153,7 @@ else
   say "  ❌ second run exited non-zero (see /tmp/install-rerun.log in container)"
 fi
 check "second run skipped existing work" exec_user 'grep -q "Already linked" /tmp/install-rerun.log'
+check "second run kept the Claude import" exec_user 'grep -q "Already loads the shared instructions" /tmp/install-rerun.log'
 
 fail_summary
 say ""

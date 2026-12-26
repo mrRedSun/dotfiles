@@ -12,6 +12,7 @@ source "$SCRIPT_DIR/../lib.sh"
 
 SKILLS_DIR="$DOTFILES_DIR/skills"
 AGENT_RULES="$DOTFILES_DIR/config/AGENTS.md"
+CLAUDE_MEMORY="$HOME/.claude/CLAUDE.md"
 
 SKILL_TARGET_DIRS=(
   "$HOME/.claude/skills"
@@ -83,6 +84,54 @@ backup_stale_links() {
   done
 }
 
+# Whether a memory file imports ~/.claude/AGENTS.md. Claude Code ignores
+# imports inside fenced code blocks and code spans, so these do not count. A
+# relative import counts only in a regular file: seen through a symlink, it may
+# mean the directory of the target.
+imports_agent_rules() {
+  local memory_file="$1"
+  local relative=1
+  if [[ -L "$memory_file" ]]; then
+    relative=0
+  fi
+
+  awk -v relative="$relative" '
+    { sub(/\r$/, "") }
+    /^[[:space:]]*(```|~~~)/ { fenced = !fenced; next }
+    fenced { next }
+    {
+      for (i = 1; i <= NF; i++) {
+        if ((relative && ($i == "@AGENTS.md" || $i == "@./AGENTS.md")) ||
+            $i == "@~/.claude/AGENTS.md" ||
+            $i == "@" ENVIRON["HOME"] "/.claude/AGENTS.md") found = 1
+      }
+    }
+    END { exit !found }
+  ' "$memory_file" 2>/dev/null
+}
+
+# Claude Code reads ~/.claude/AGENTS.md only as a file of a parent directory,
+# and skips it when the project has a CLAUDE.md or is outside $HOME. It reads
+# ~/.claude/CLAUDE.md in every session, so that file imports the instructions.
+import_agent_rules() {
+  # Two links are safe to replace, because no content is lost: the one that
+  # earlier versions of this module installed, and one that leads nowhere.
+  if [[ -L "$CLAUDE_MEMORY" ]] &&
+    { [[ "$(readlink "$CLAUDE_MEMORY")" == "$AGENT_RULES" ]] || [[ ! -e "$CLAUDE_MEMORY" ]]; }; then
+    backup_target "$CLAUDE_MEMORY" "claude" "CLAUDE.md"
+  fi
+
+  if [[ ! -e "$CLAUDE_MEMORY" ]]; then
+    printf '@AGENTS.md\n' > "$CLAUDE_MEMORY"
+    say "📝 Created: $CLAUDE_MEMORY"
+  elif [[ "$CLAUDE_MEMORY" -ef "$AGENT_RULES" ]] || imports_agent_rules "$CLAUDE_MEMORY"; then
+    say "✅ Already loads the shared instructions: $CLAUDE_MEMORY"
+  else
+    say "⚠️  $CLAUDE_MEMORY does not load the shared instructions. Add this line to it:" >&2
+    say "@~/.claude/AGENTS.md" >&2
+  fi
+}
+
 if [[ ! -d "$SKILLS_DIR" ]]; then
   say "❌ Missing skills directory: $SKILLS_DIR" >&2
   exit 1
@@ -123,11 +172,6 @@ fi
 say "📝 Linking shared agent instructions..."
 link_file "$AGENT_RULES" "$HOME/.claude/AGENTS.md"
 link_file "$AGENT_RULES" "$HOME/.codex/AGENTS.md"
-
-# Retire only the instruction link installed by earlier versions of this module.
-legacy_rules="$HOME/.claude/CLAUDE.md"
-if [[ -L "$legacy_rules" ]] && [[ "$(readlink "$legacy_rules")" == "$AGENT_RULES" ]]; then
-  backup_target "$legacy_rules" "claude" "CLAUDE.md"
-fi
+import_agent_rules
 
 say "✅ Personal AI skills linked for Claude Code, Codex, and OpenCode."
