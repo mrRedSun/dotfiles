@@ -29,6 +29,7 @@ These are the reusable, project-independent skills included in this repository.
 | `teach` | Combine how and why into one clear explanation. |
 | `technical-writing` | Write and review concise, structured technical documentation. |
 | `why` | Investigate the historical reason for code or design decisions using available evidence. |
+| `wizard` | Generate an interactive script that walks a person through steps only they can do, such as dashboards and secrets. |
 | `writing-for-agents` | Write skills and other agent-facing instructions, including `AGENTS.md`. |
 
 ## Using the Skills
