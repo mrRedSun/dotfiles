@@ -1,6 +1,6 @@
 ---
 name: plan-issues
-description: Grill a feature into shared understanding, then plan it as GitHub issues that another person or agent can pick up cold, with scope, acceptance criteria, and dependencies. Use when the user asks to build or change something in a repository, when planning a new project or its next phase, and when resuming, delegating, or handing off work that has issues.
+description: Grill a feature into shared understanding, then plan it as GitHub issues that another person or agent can pick up cold, with scope, acceptance criteria, and dependencies. Use when the user asks to build or change something in a repository on GitHub, when planning a new project or its next phase, and when resuming, delegating, or handing off work that has issues.
 ---
 
 # Plan issues
