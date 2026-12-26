@@ -15,6 +15,7 @@ Personal dotfiles for macOS and Linux. There is no build system. `tests/lint.sh`
 - `zsh/`, `git/`, `config/` — config files symlinked into `$HOME` by the modules.
 - `tests/lint.sh` — syntax checks and ShellCheck for every tracked shell file, configured in `.shellcheckrc`; `.github/workflows/lint.yml` runs it for every PR and push to `main`.
 - `tests/docker-install-test.sh <image>` — end-to-end install test in a fresh container (create user, login, clone, install, assert, cleanup); used by `.github/workflows/docker-tests.yml` on `ubuntu:24.04`. The workflow runs for every PR and push to `main` so its required check is always reported, but runs the test only when a path listed in its `inputs` step changed. Add new installer inputs to that list.
+- `tests/wizard-template-test.py [image]` — types into the wizard template through a pseudo-terminal, with the local bash or the one in a Docker image; `.github/workflows/lint.yml` runs both.
 
 ## Conventions
 
@@ -33,5 +34,6 @@ Personal dotfiles for macOS and Linux. There is no build system. `tests/lint.sh`
 ## Verification
 
 - `./tests/lint.sh` — must pass before every commit. Needs `shellcheck` and `zsh`.
+- `./tests/wizard-template-test.py` and `./tests/wizard-template-test.py bash:3.2` — run both after a change to `skills/wizard/template.sh`. macOS ships bash 3.2.
 - `DOTFILES_DRY_RUN=1 ./install.sh` — verify module resolution for the current OS without side effects.
 - `./tests/docker-install-test.sh ubuntu:24.04` (and optionally `fedora:latest`, `SKIP_ANDROID=1` for a quick run) — full install verification in Docker.
