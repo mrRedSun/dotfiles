@@ -1,16 +1,15 @@
 ---
 name: code-review
-description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
+description: "Review the changes since a fixed point (commit, branch, tag, or merge-base), committed or not, along three axes: Correctness (does the code work: bugs, edge cases, data loss, security, regressions?), Spec (does it match what the originating issue/spec asked for?), and Standards (does it follow this repo's documented coding standards?). Runs the reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Three-axis review of everything that changed since a fixed point the user supplies, including work that is not committed yet:
 
-- **Standards**: does the code conform to this repo's documented coding standards?
+- **Correctness**: does the code work, in every case it can meet?
 - **Spec**: does the code faithfully implement the originating issue / spec?
+- **Standards**: does the code conform to this repo's documented coding standards?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
-
-The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run `/setup-matt-pocock-skills`.
+Each axis runs as its own **parallel sub-agent** so they don't pollute each other's context, then this skill aggregates their findings. Correctness always runs, whether or not there is a spec or a standards document.
 
 ## Process
 
@@ -18,15 +17,28 @@ The issue tracker should have been provided to you. If `docs/agents/issue-tracke
 
 Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
+Capture the review commands once. The diff compares the work tree with the merge-base, so it holds committed, staged, and unstaged changes together:
 
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+```sh
+root=$(git rev-parse --show-toplevel)
+base=$(git merge-base <fixed-point> HEAD)
+git -C "$root" diff "$base"                                # tracked files
+git -C "$root" ls-files --others --exclude-standard        # untracked files: read each one in full, all of it is new
+git -C "$root" log --oneline "$base"..HEAD                 # commits
+git -C "$root" status --short                              # what is staged and what is not
+```
+
+A file with a mark in both status columns (`MM`, `AM`) has a staged version that differs from the work tree: read that one with `git diff --cached` too, because it is what the next commit takes. These commands leave the index as it is. `git add`, even with `-N`, would change what the user has staged.
+
+When the user asks for a branch or PR that isn't checked out, or for commits only, the work tree isn't part of the review: use `git diff <fixed-point>...<head>`, and have the sub-agents read the surrounding code at `<head>` (`git show <head>:<path>`).
+
+Before going further, confirm that the merge-base resolves and that there is something to review: a non-empty diff or an untracked file. A bad ref or an empty review should fail here, not inside three parallel sub-agents.
 
 ### 2. Identify the spec source
 
 Look for the originating spec, in this order:
 
-1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in `docs/agents/issue-tracker.md`.
+1. The issue linked from the commit messages, the branch name, or the PR description (`#123`, `Closes #45`, GitLab `!67`, `ABC-123`). Read it with its comments: `gh issue view <n> --json title,body,comments` on GitHub, the forge's own CLI elsewhere (`glab issue view <n> --comments`), or the harness's issue tool for a separate tracker.
 2. A path the user passed as an argument.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
 4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
@@ -57,18 +69,27 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 - **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
 - **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
 
-### 4. Spawn both sub-agents in parallel
+### 4. Spawn the sub-agents in parallel
+
+Run them in this work tree, not in an isolated copy, because uncommitted changes exist only here. Tell each one to leave the files and the index unchanged.
+
+**Correctness sub-agent prompt** should include:
+
+- The review commands with the base filled in, and the commit list.
+- One paragraph on what the change is meant to do, from the spec, the PR description, or the commits.
+- The absolute path of [`../interrogate/references/rubric.md`](../interrogate/references/rubric.md), to read its Correctness, Root Causes, and Security sections as a checklist.
+- The brief: "Find the bugs in this change: wrong logic, edge cases, error and failure paths, concurrency, data loss, security holes, and regressions in callers of anything whose behaviour, signature, or output changed. The diff is where you start, not where you stop: open the changed files, find the callers, and trace each suspicion through the surrounding code before you report it. Drop it when the code rules it out. For each finding give the file and line, a concrete failure scenario (this input or state → this wrong result), and the code that proves it. Leave style and conventions to the other reviews. Order by severity, one short paragraph per finding. If you find no bug, say so and list what you checked."
 
 **Standards sub-agent prompt** should include:
 
-- The full diff command and commit list.
+- The review commands with the base filled in, and the commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
 - The instruction to load the `protective-coding` skill first, or the absolute paths of its `SKILL.md` and `LANGUAGES.md` when the sub-agent has no Skill tool.
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); (b) every breach of the protective rules: name the rule and quote the hunk; and (c) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard and protective-rule breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides both the protective rules and the baseline. Skip anything tooling enforces, but report any change that weakens the tooling. Under 400 words."
 
 **Spec sub-agent prompt** should include:
 
-- The diff command and commit list.
+- The review commands with the base filled in, and the commit list.
 - The path or fetched contents of the spec.
 - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
 
@@ -76,15 +97,16 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 ### 5. Aggregate
 
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+Present the reports under `## Correctness`, `## Spec`, and `## Standards` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why three axes_).
 
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
 
-## Why two axes
+## Why three axes
 
-A change can pass one axis and fail the other:
+A change can pass on every other axis and still fail on one:
 
-- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
-- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
+- Code that follows every standard and the spec, but loses data when a write fails → **Correctness fail.**
+- Code that works and follows every standard, but implements the wrong thing → **Spec fail.**
+- Code that does exactly what the issue asked, but breaks the project's conventions → **Standards fail.**
 
-Reporting them separately stops one axis from masking the other.
+Reporting them separately stops one axis from masking another.
