@@ -31,6 +31,16 @@ When the user asks you to develop something in a repository on GitHub, or to pla
 - Tie each abstraction and option to a concrete use case in the current request.
 - When adding a dependency, tool, runtime, or CI action, look up its latest stable release from the registry or upstream (`npm view <pkg> version`, PyPI, GitHub releases, etc.) and start from that version, using its current docs for the API. Treat versions from memory or local caches as stale until checked.
 
+## Work in batches
+
+Every model call re-reads the whole conversation, so the number of calls is the cost. Work in "code mode": for a sequence of steps, write one script that runs the whole sequence and prints only what your next decision needs, then read that once.
+
+- Put independent reads and searches in one call, and read the parts of a file you need.
+- Chain the steps that follow from each other, stopping at the first failure: edit, format, targeted tests.
+- Filter inside the script: counts, matching lines, the failing test, the last 20 lines. A passing step prints one line.
+- Run the repository's full check command once before each push, not after each edit.
+- Start a new call when you have to judge a result before you know the next step.
+
 ## Code protectively
 
 Load the `protective-coding` skill before you write, change, or review code, in every language, and meet its "Done" list before you call the work finished. The core of it:

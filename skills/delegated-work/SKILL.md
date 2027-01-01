@@ -19,13 +19,13 @@ Write the brief so the child never needs to ask. Grant every permission the work
 
 ## 2. Prove it is live
 
-Do this in the same turn as every launch and every resume:
+Do this in the same turn as every launch and resume:
 
-1. Wait up to 45 seconds with `t3_thread_wait`, then read the thread with `t3_thread_read` (`view: activity`, a small `limit`).
-2. Repeat until the delegate is live or 3 minutes have passed.
+1. Launch everything that is ready first. Then wait once, up to 3 minutes, and read each new thread once (`view: activity`, `limit: 3`, small `maxCharsPerItem`).
+2. For a message to a thread that was live within the last hour, the accepted send is enough; the late check covers the rest.
 3. Not live after 3 minutes: it is stalled. Go to step 4 now.
 
-A run queued behind another turn of the same thread is proven by the turn in front of it. Done when each delegate you launched is live or being handled as stalled.
+A run queued behind another turn of the same thread is proven by the turn in front of it. Done when each delegate that needed this check is live or being handled as stalled.
 
 ## 3. Set one late check
 
@@ -57,4 +57,4 @@ Done when the delegate is live, or is cancelled and the user knows why.
 
 ## 5. Report
 
-Say "running" only for a delegate you saw live in this turn, and give the time of its last activity. Otherwise say what you know: queued, held, stalled, or cancelled.
+Say "running" only for a delegate you saw live in this turn, and give the time of its last activity. Otherwise say what you know: sent, queued, held, stalled, or cancelled.
